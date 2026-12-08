@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] (beta)
 
+### Added
+
+- **Opt-in live progress page over HTTP.** Set `CORSO_PROGRESS_ADDR` (for example
+  `127.0.0.1:8080`) and a running backup serves a small page at `/` and JSON at any
+  path ending in `progress.json`: items and bytes done against the total known so
+  far, plus the rate over the last 1, 5, 10, 30 and 60 minutes with an estimated
+  time remaining per window. Exchange folders register their item counts and
+  OneDrive collections their file counts and sizes while being enumerated; Exchange
+  has no byte total because message sizes are not known up front. The server is
+  unauthenticated and read-only and exposes counts only, never item content; bind
+  it to loopback or put it behind an authenticating proxy. Unset, nothing changes.
+
 ### Changed
 
 - **`pkg/storage` rejects a whitespace-only S3 bucket name** (`" "`, `"\t"`), the

@@ -134,6 +134,7 @@ func NewCollection(
 
 	counter.Add(count.ItemsAdded, int64(len(added)))
 	counter.Add(count.ItemsRemoved, int64(len(removed)))
+	observe.AddExpected(int64(len(added)+len(removed)), 0)
 
 	if !validModTimes {
 		return &prefetchCollection{
@@ -366,6 +367,7 @@ func (col *prefetchCollection) streamItems(
 
 			atomic.AddInt64(&success, 1)
 			atomic.AddInt64(&totalBytes, info.Size)
+			observe.AddBytesDone(info.Size)
 
 			if progressMessage != nil {
 				progressMessage <- struct{}{}
@@ -565,6 +567,8 @@ func (lig *lazyItemGetter) GetData(
 	// Update the mod time to what we already told kopia about. This is required
 	// for proper details merging.
 	info.Modified = lig.modTime
+
+	observe.AddBytesDone(int64(len(itemData)))
 
 	return io.NopCloser(bytes.NewReader(itemData)),
 		&details.ItemInfo{Exchange: info},

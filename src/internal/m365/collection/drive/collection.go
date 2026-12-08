@@ -195,8 +195,14 @@ func newColl(
 // populated. The return values denotes if the item was previously
 // present or is new one.
 func (oc *Collection) Add(item *custom.DriveItem) bool {
-	_, found := oc.driveItems[ptr.Val(item.GetId())]
+	old, found := oc.driveItems[ptr.Val(item.GetId())]
 	oc.driveItems[ptr.Val(item.GetId())] = item
+
+	if found {
+		observe.AddExpected(0, ptr.Val(item.GetSize())-ptr.Val(old.GetSize()))
+	} else {
+		observe.AddExpected(1, ptr.Val(item.GetSize()))
+	}
 
 	// if !found, it's a new addition
 	return !found
@@ -204,11 +210,12 @@ func (oc *Collection) Add(item *custom.DriveItem) bool {
 
 // Remove removes a item from the collection
 func (oc *Collection) Remove(itemID string) bool {
-	_, found := oc.driveItems[itemID]
+	old, found := oc.driveItems[itemID]
 	if !found {
 		return false
 	}
 
+	observe.AddExpected(-1, -ptr.Val(old.GetSize()))
 	delete(oc.driveItems, itemID)
 
 	return true

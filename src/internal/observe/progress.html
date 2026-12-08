@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corso progress</title><style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f3f3f3;color:#1b1b1b}
+.w{max-width:900px;margin:0 auto;padding:24px}h1{font-size:22px;font-weight:600;margin:0 0 4px}.s{color:#616161;font-size:13px;margin-bottom:18px}
+.c{background:#fff;border:1px solid #ececec;border-radius:12px;padding:20px;margin-bottom:16px}
+.r{display:flex;justify-content:space-between;font-size:15px;margin:10px 0 6px}.b{height:12px;background:#eee;border-radius:6px;overflow:hidden}
+.b i{display:block;height:100%;background:#0067C0}table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:#616161;text-align:right;padding:6px 8px;border-bottom:1px solid #ececec}td{text-align:right;padding:8px;border-bottom:1px solid #f4f4f4;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}.g{color:#9e9e9e}
+</style></head><body><div class="w"><h1>Corso progress</h1><div class="s" id="task"></div>
+<div class="c"><div class="r"><b>Items</b><span id="it"></span></div><div class="b"><i id="ib"></i></div>
+<div class="r"><b>Data</b><span id="mb"></span></div><div class="b"><i id="mbb"></i></div></div>
+<div class="c"><table><thead><tr><th>Rate over</th><th>Items/min</th><th>MB/min</th><th>Done in (items)</th><th>Done in (bytes)</th></tr></thead><tbody id="v"></tbody></table></div>
+</div><script>
+function n(x){return Math.round(x).toLocaleString()}
+function mb(b){return b>=1e9?(b/1e9).toFixed(1)+' GB':n(b/1e6)+' MB'}
+function rest(m){if(m==null)return '<span class="g">&mdash;</span>';if(m<60)return n(m)+' min';var t=new Date(Date.now()+m*6e4);return Math.floor(m/60)+' h '+n(m%60)+' min ('+t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+')'}
+function p(a,b){return b>0?Math.min(100,a/b*100):0}
+function load(){fetch('progress.json',{cache:'no-store'}).then(r=>r.json()).then(function(j){
+ document.getElementById('task').textContent=j.task+' · started '+new Date(j.start).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('it').textContent=n(j.items_done)+' of '+n(j.items_total)+' ('+p(j.items_done,j.items_total).toFixed(0)+'%)';
+ document.getElementById('ib').style.width=p(j.items_done,j.items_total)+'%';
+ document.getElementById('mb').textContent=mb(j.bytes_done)+(j.bytes_total>0?' of '+mb(j.bytes_total)+' ('+p(j.bytes_done,j.bytes_total).toFixed(0)+'%)':' (total not known up front)');
+ document.getElementById('mbb').style.width=p(j.bytes_done,j.bytes_total)+'%';
+ var h='';j.windows.forEach(function(v){h+='<tr><td>last '+v.minutes+' min'+(v.complete?'':' <span class="g">(run is younger)</span>')+'</td><td>'+n(v.items_per_min)+'</td><td>'+v.mb_per_min.toFixed(1)+'</td><td>'+rest(v.remaining_min_items)+'</td><td>'+rest(v.remaining_min_bytes)+'</td></tr>'});
+ document.getElementById('v').innerHTML=h;
+}).catch(function(){document.getElementById('task').textContent='no connection to corso (finished or stopped?)'})}
+load();setInterval(load,30000);
+</script></body></html>
