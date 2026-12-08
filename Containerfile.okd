@@ -1,0 +1,13 @@
+# Corso (fork twyouens/corso) - eigen build voor OKD, 2026-12-02. Statisch, draait als willekeurige UID.
+# Bouwen vanuit de root van deze repo:  podman build -t corso-fork --build-arg VERSIE=$(git rev-parse --short HEAD) -f Containerfile.okd .
+FROM docker.io/library/golang:1.27.2 AS build
+WORKDIR /src
+COPY src/go.mod src/go.sum ./
+RUN go mod download
+COPY src/ ./
+ARG VERSIE=onbekend
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w -X github.com/twyouens/corso/src/internal/version.Version=fork-${VERSIE}" -o /corso . && /corso --version
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /corso /corso
+ENV CORSO_HOME=/werk CORSO_CONFIG_DIR=/werk KOPIA_CONFIG_PATH=/werk/kopia/repository.config KOPIA_LOG_DIR=/werk/kopia/logs KOPIA_CHECK_FOR_UPDATES=false HOME=/werk
+ENTRYPOINT ["/corso"]
