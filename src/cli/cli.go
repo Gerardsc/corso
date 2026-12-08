@@ -14,6 +14,7 @@ import (
 	"github.com/twyouens/corso/src/cli/export"
 	"github.com/twyouens/corso/src/cli/flags"
 	"github.com/twyouens/corso/src/cli/help"
+	"github.com/twyouens/corso/src/cli/inventaris"
 	"github.com/twyouens/corso/src/cli/print"
 	"github.com/twyouens/corso/src/cli/repo"
 	"github.com/twyouens/corso/src/cli/restore"
@@ -127,6 +128,7 @@ func BuildCommandTree(cmd *cobra.Command) {
 	export.AddCommands(cmd)
 	debug.AddCommands(cmd)
 	help.AddCommands(cmd)
+	inventaris.AddCommands(cmd)
 }
 
 // ------------------------------------------------------------------------------------------
