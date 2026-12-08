@@ -397,6 +397,10 @@ func ItemProgress(
 
 	log.Debug(header)
 
+	if rc != nil {
+		rc = &countingReader{r: rc}
+	}
+
 	if obs.hidden() || rc == nil {
 		defer log.Debug("done - " + header)
 		return rc
@@ -686,6 +690,7 @@ func listen(ctx context.Context, ch <-chan struct{}, onEnd, onInc func()) {
 				return
 			}
 
+			itemDone()
 			onInc()
 		}
 	}
