@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] (beta)
 
+### Added
+
+- **`corso inventory --users a,b [--json file]`** reports, per user, the mailbox
+  size and item count and the OneDrive size and file count, so the size of a first
+  backup is known before it starts. It uses the backup's own app registration and
+  permissions: mailbox folders (hidden ones included) give `totalItemCount` and
+  their `PR_MESSAGE_SIZE_EXTENDED` (0x0E08) size, OneDrive gives its root size and a
+  file count from one delta pass. A user Graph refuses (unlicensed mailbox, locked
+  OneDrive) is reported with the reason and the others continue. At most four users
+  are inventoried at once and 429/503 responses are waited out.
+
 ### Changed
 
 - **`pkg/storage` rejects a whitespace-only S3 bucket name** (`" "`, `"\t"`), the
