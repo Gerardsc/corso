@@ -6,9 +6,8 @@ import (
 	"hash/crc32"
 	"strconv"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
 )
 
 // parseBool returns the bool value represented by the string

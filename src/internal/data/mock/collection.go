@@ -6,14 +6,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/readers"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/common/readers"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // ---------------------------------------------------------------------------

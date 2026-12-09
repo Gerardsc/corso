@@ -4,13 +4,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/dttm"
 )
 
 type DTTMUnitSuite struct {

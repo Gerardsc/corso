@@ -4,10 +4,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/str"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/str"
 )
 
 // ---------------------------------------------------------------------------

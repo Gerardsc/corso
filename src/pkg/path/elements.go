@@ -3,9 +3,8 @@ package path
 import (
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/internal/common/pii"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/pii"
 )
 
 var piiSafePathElems = pii.MapWithPlurals(

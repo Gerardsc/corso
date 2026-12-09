@@ -8,12 +8,11 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cast"
-
-	"github.com/twyouens/corso/src/internal/common"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/credentials"
 )
 
 type S3Config struct {

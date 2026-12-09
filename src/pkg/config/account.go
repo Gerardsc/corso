@@ -3,13 +3,12 @@ package config
 import (
 	"os"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
 	"github.com/alcionai/clues"
 	"github.com/spf13/viper"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/credentials"
 )
 
 // prerequisite: readRepoConfig must have been run prior to this to populate the global viper values.

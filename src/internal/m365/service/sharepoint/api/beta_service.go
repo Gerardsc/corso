@@ -1,11 +1,10 @@
 package api
 
 import (
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/betasdk"
 	"github.com/alcionai/clues"
 	abstractions "github.com/microsoft/kiota-abstractions-go"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
-
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/betasdk"
 )
 
 // Service wraps BetaClient's functionality.

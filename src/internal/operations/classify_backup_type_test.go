@@ -3,13 +3,12 @@ package operations
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 // TestClassifyBackupType is chunk 0.6's review-round-3 fix: the two tests

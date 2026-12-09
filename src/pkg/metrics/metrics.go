@@ -3,9 +3,9 @@ package metrics
 import (
 	"io"
 
-	"github.com/twyouens/corso/src/internal/common/syncd"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/internal/common/syncd"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/path"
 )
 
 type KindStats struct {

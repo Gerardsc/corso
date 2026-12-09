@@ -3,9 +3,8 @@ package store
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/stretchr/testify/assert"
-
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // TestQueryFilters_Tags proves chunk 0.6's general-purpose tag filter: it

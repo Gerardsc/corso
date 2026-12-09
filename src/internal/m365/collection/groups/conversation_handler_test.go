@@ -5,16 +5,15 @@ import (
 	"io"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/groups/metadata"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	deltaPath "github.com/Gerardsc/corso/src/pkg/backup/metadata"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/m365/collection/groups/metadata"
-	"github.com/twyouens/corso/src/internal/tester"
-	deltaPath "github.com/twyouens/corso/src/pkg/backup/metadata"
 )
 
 const (

@@ -1,16 +1,15 @@
 package drive
 
 import (
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/custom"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	"github.com/twyouens/corso/src/pkg/services/m365/custom"
 )
 
 var _ BackupHandler = &groupBackupHandler{}

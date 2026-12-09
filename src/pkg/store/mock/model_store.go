@@ -3,11 +3,10 @@ package mock
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/pkg/backup"
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo/manifest"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/pkg/backup"
 )
 
 // ------------------------------------------------------------

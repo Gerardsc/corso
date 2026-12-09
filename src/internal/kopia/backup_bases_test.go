@@ -5,6 +5,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/backup/identity"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo/manifest"
 	"github.com/kopia/kopia/snapshot"
@@ -12,13 +18,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/backup/identity"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 func makeManifest(id, incmpl, bID string) *snapshot.Manifest {

@@ -7,12 +7,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 	"go.uber.org/goleak"
-
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type SlidingWindowUnitTestSuite struct {

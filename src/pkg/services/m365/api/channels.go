@@ -6,15 +6,14 @@ import (
 	"regexp"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"github.com/jaytaylor/html2text"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/microsoftgraph/msgraph-sdk-go/teams"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // ---------------------------------------------------------------------------

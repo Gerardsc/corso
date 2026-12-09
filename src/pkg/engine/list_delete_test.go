@@ -5,17 +5,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/repository"
+	"github.com/Gerardsc/corso/src/pkg/store"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/repository"
-	"github.com/twyouens/corso/src/pkg/store"
 )
 
 // fakeRepo implements repository.Repositoryer by embedding it (nil) and

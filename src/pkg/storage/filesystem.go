@@ -6,11 +6,10 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cast"
-
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // nothing to exclude, for parity

@@ -3,12 +3,11 @@ package model_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type ModelUnitSuite struct {

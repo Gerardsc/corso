@@ -10,19 +10,18 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/m365/support"
+	"github.com/Gerardsc/corso/src/internal/observe"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/m365/support"
-	"github.com/twyouens/corso/src/internal/observe"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/errs/core"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 var _ data.BackupCollection = &lazyFetchCollection[chatsItemer]{}

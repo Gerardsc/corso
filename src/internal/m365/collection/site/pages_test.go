@@ -3,12 +3,11 @@ package site
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/betasdk/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/betasdk/models"
 )
 
 type PagesUnitSuite struct {

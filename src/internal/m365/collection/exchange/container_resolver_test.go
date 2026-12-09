@@ -7,6 +7,15 @@ import (
 	stdpath "path"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/its"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
@@ -15,16 +24,6 @@ import (
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/its"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/errs/core"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 // ---------------------------------------------------------------------------

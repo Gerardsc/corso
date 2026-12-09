@@ -4,17 +4,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/repository"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/repository"
 )
 
 // These tests build a details manifest with the fork's own

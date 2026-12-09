@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/store"
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/store"
 )
 
 // ErrEmptyTagFilter is returned by DeleteBackupPoints, and by

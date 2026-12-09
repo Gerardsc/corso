@@ -5,14 +5,13 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/metadata"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/custom"
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/metadata"
-	"github.com/twyouens/corso/src/pkg/services/m365/custom"
 )
 
 // folderyMcFolderFace owns our delta processing tree.

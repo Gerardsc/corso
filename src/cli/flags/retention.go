@@ -3,9 +3,8 @@ package flags
 import (
 	"time"
 
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/pkg/control/repository"
 )
 
 const (

@@ -7,10 +7,9 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 const (

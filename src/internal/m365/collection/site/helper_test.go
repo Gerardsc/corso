@@ -3,14 +3,13 @@ package site
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/m365/support"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
 	msgraphsdk "github.com/microsoftgraph/msgraph-sdk-go"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/m365/support"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 // ---------------------------------------------------------------------------

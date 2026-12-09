@@ -6,9 +6,9 @@ import (
 	"log"
 	"os"
 
-	"github.com/twyouens/corso/src/internal/converters/eml"
-	"github.com/twyouens/corso/src/internal/converters/ics"
-	"github.com/twyouens/corso/src/internal/converters/vcf"
+	"github.com/Gerardsc/corso/src/internal/converters/eml"
+	"github.com/Gerardsc/corso/src/internal/converters/ics"
+	"github.com/Gerardsc/corso/src/internal/converters/vcf"
 )
 
 func main() {

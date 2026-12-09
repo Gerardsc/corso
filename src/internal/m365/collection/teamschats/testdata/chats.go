@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 
-	"github.com/twyouens/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
 )
 
 func StubChats(ids ...string) []models.Chatable {

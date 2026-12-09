@@ -5,14 +5,13 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/common"
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/export"
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/restore"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/cmd/sanity_test/common"
-	"github.com/twyouens/corso/src/cmd/sanity_test/export"
-	"github.com/twyouens/corso/src/cmd/sanity_test/restore"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // ---------------------------------------------------------------------------

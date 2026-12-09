@@ -5,13 +5,12 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/common"
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/driveish"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/cmd/sanity_test/common"
-	"github.com/twyouens/corso/src/cmd/sanity_test/driveish"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 func CheckSharePointRestoration(

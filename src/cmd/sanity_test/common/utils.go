@@ -8,10 +8,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 func Assert(

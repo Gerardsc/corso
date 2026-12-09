@@ -4,11 +4,10 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // finalizeErrorHandling ensures the operation follows the

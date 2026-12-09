@@ -7,13 +7,12 @@ import (
 	"math/rand"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	dataMock "github.com/Gerardsc/corso/src/internal/data/mock"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/google/uuid"
-
-	"github.com/twyouens/corso/src/internal/data"
-	dataMock "github.com/twyouens/corso/src/internal/data/mock"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // DataCollection represents a mock exchange mailbox

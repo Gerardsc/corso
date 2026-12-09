@@ -3,15 +3,14 @@ package impl
 import (
 	"strings"
 
+	. "github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/spf13/cobra"
-
-	. "github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 var odFilesCmd = &cobra.Command{

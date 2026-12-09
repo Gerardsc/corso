@@ -4,10 +4,9 @@ import (
 	"context"
 	"time"
 
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	jwt "github.com/golang-jwt/jwt/v5"
-
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // IsJWTExpired checks if the JWT token is past expiry by analyzing the

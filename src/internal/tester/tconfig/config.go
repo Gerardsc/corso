@@ -6,12 +6,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/pkg/account"
 	"github.com/alcionai/clues"
 	"github.com/spf13/viper"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/pkg/account"
 )
 
 const (

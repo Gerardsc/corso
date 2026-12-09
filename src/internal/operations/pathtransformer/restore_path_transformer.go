@@ -3,13 +3,12 @@ package pathtransformer
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 func locationRef(

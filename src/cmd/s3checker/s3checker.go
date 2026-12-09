@@ -7,16 +7,15 @@ import (
 	"os"
 	"time"
 
+	"github.com/Gerardsc/corso/src/cmd/s3checker/pkg/s3"
+	"github.com/Gerardsc/corso/src/internal/common/crash"
+	"github.com/Gerardsc/corso/src/pkg/config"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 	"github.com/alcionai/clues"
 	"github.com/minio/minio-go/v7"
 	"github.com/spf13/cobra"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/cmd/s3checker/pkg/s3"
-	"github.com/twyouens/corso/src/internal/common/crash"
-	"github.com/twyouens/corso/src/pkg/config"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/storage"
 )
 
 // Matches other definitions of this const.

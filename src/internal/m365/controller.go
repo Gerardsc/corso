@@ -5,20 +5,19 @@ import (
 	"runtime/trace"
 	"sync"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/m365/resource"
+	"github.com/Gerardsc/corso/src/internal/m365/support"
+	"github.com/Gerardsc/corso/src/internal/operations/inject"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/m365/resource"
-	"github.com/twyouens/corso/src/internal/m365/support"
-	"github.com/twyouens/corso/src/internal/operations/inject"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/errs/core"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 var ErrNoResourceLookup = clues.New("missing resource lookup client")

@@ -1,6 +1,6 @@
 package fault
 
-import "github.com/twyouens/corso/src/cli/print"
+import "github.com/Gerardsc/corso/src/cli/print"
 
 const (
 	AddtlCreatedBy     = "created_by"

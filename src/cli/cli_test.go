@@ -3,12 +3,11 @@ package cli_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type CLIUnitSuite struct {

@@ -4,16 +4,15 @@ import (
 	"context"
 	"sync"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/syncd"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/drive/metadata"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/syncd"
-	"github.com/twyouens/corso/src/internal/m365/collection/drive/metadata"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 type driveInfo struct {

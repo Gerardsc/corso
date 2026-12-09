@@ -4,17 +4,16 @@ import (
 	"context"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/sanitize"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"github.com/jaytaylor/html2text"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	"github.com/microsoftgraph/msgraph-sdk-go/groups"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/sanitize"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // ---------------------------------------------------------------------------

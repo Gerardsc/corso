@@ -6,15 +6,14 @@ import (
 	"io"
 	"sync"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/diagnostics"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	betamodels "github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/betasdk/models"
+	betasites "github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/betasdk/sites"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/diagnostics"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	betamodels "github.com/twyouens/corso/src/pkg/services/m365/api/graph/betasdk/models"
-	betasites "github.com/twyouens/corso/src/pkg/services/m365/api/graph/betasdk/sites"
 )
 
 type NameID struct {

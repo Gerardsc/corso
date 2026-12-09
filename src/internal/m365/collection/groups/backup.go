@@ -3,23 +3,22 @@ package groups
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/common/pii"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/m365/support"
+	"github.com/Gerardsc/corso/src/internal/operations/inject"
+	"github.com/Gerardsc/corso/src/pkg/backup/metadata"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/pii"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/m365/support"
-	"github.com/twyouens/corso/src/internal/operations/inject"
-	"github.com/twyouens/corso/src/pkg/backup/metadata"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 // TODO: incremental support for channels

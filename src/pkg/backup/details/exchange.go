@@ -4,10 +4,9 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // NewExchangeLocationIDer builds a LocationIDer for the given category and

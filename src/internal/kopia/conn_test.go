@@ -7,6 +7,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	strTD "github.com/Gerardsc/corso/src/internal/common/str/testdata"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/storage"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo"
 	"github.com/kopia/kopia/repo/blob"
@@ -17,14 +24,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	strTD "github.com/twyouens/corso/src/internal/common/str/testdata"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/storage"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 func openLocalKopiaRepo(

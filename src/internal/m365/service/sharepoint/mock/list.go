@@ -6,15 +6,14 @@ import (
 	"io"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 var (

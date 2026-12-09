@@ -3,10 +3,9 @@ package groups
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/store"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/store"
 )
 
 func DeserializeMetadataFiles(

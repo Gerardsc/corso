@@ -5,16 +5,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/count"
 	"github.com/alcionai/clues"
 	khttp "github.com/microsoft/kiota-http-go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/net/http2"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/count"
 )
 
 type HTTPWrapperIntgSuite struct {

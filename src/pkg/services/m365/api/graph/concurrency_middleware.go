@@ -7,13 +7,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/limiters"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	khttp "github.com/microsoft/kiota-http-go"
-
-	"github.com/twyouens/corso/src/internal/common/limiters"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // ---------------------------------------------------------------------------

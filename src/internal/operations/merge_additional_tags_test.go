@@ -3,9 +3,8 @@ package operations
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/model"
 	"github.com/stretchr/testify/assert"
-
-	"github.com/twyouens/corso/src/internal/model"
 )
 
 // TestMergeAdditionalTags proves chunk 0.6's rule that a caller-supplied

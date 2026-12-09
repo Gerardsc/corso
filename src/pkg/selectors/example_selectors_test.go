@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 )
 
 // ExampleNewSelector demonstrates creation and distribution of a Selector.

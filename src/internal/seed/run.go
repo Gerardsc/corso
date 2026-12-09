@@ -4,10 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 // WorkloadSummary tallies, for one workload, how many items the seeder

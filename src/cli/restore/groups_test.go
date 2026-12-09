@@ -3,15 +3,14 @@ package restore
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	flagsTD "github.com/Gerardsc/corso/src/cli/flags/testdata"
+	cliTD "github.com/Gerardsc/corso/src/cli/testdata"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	flagsTD "github.com/twyouens/corso/src/cli/flags/testdata"
-	cliTD "github.com/twyouens/corso/src/cli/testdata"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type GroupsUnitSuite struct {

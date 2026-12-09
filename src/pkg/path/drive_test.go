@@ -4,14 +4,13 @@ import (
 	"strings"
 	"testing"
 
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 type OneDrivePathSuite struct {

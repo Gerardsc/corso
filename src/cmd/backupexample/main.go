@@ -45,12 +45,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/engine"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/storage"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/engine"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 )
 
 func main() {

@@ -1,6 +1,6 @@
 package testdata
 
-import "github.com/twyouens/corso/src/pkg/selectors"
+import "github.com/Gerardsc/corso/src/pkg/selectors"
 
 // TeamsChatsBackupChatScope is the standard folder scope that should be used
 // in integration backups with teams chats when interacting with chats.

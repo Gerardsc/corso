@@ -5,12 +5,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 type eventInstanceAndAttachmenter interface {

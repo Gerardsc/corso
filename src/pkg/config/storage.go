@@ -5,13 +5,12 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 	"github.com/alcionai/clues"
 	"github.com/spf13/viper"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/storage"
 )
 
 // configureStorage builds a complete storage configuration from a mix of

@@ -6,18 +6,17 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/backup/identity"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/kopia/kopia/repo/manifest"
 	"github.com/kopia/kopia/snapshot"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/backup/identity"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 var (

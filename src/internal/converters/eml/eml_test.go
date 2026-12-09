@@ -7,6 +7,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/converters/eml/testdata"
+	"github.com/Gerardsc/corso/src/internal/converters/ics"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/groups/metadata"
+	stub "github.com/Gerardsc/corso/src/internal/m365/service/groups/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	ical "github.com/arran4/golang-ical"
 	"github.com/jhillyerd/enmime"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
@@ -14,14 +21,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/converters/eml/testdata"
-	"github.com/twyouens/corso/src/internal/converters/ics"
-	"github.com/twyouens/corso/src/internal/m365/collection/groups/metadata"
-	stub "github.com/twyouens/corso/src/internal/m365/service/groups/mock"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 type EMLUnitSuite struct {

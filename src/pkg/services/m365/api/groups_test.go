@@ -3,6 +3,13 @@ package api
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
+	graphTD "github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/testdata"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
 	"github.com/h2non/gock"
@@ -11,14 +18,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/errs/core"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
-	graphTD "github.com/twyouens/corso/src/pkg/services/m365/api/graph/testdata"
 )
 
 type GroupUnitSuite struct {

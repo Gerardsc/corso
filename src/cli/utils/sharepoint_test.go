@@ -3,15 +3,14 @@ package utils_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 type SharePointUtilsSuite struct {

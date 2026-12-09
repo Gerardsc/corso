@@ -1,9 +1,8 @@
 package storage
 
 import (
+	"github.com/Gerardsc/corso/src/pkg/credentials"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/credentials"
 )
 
 type CommonConfig struct {

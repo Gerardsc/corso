@@ -124,7 +124,10 @@ func (g *graph) get(ctx context.Context, u string, v any) error {
 		b, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 
-		if (resp.StatusCode == 429 || resp.StatusCode == 503) && poging < 8 {
+		afgeremd := resp.StatusCode == http.StatusTooManyRequests ||
+			resp.StatusCode == http.StatusServiceUnavailable
+
+		if afgeremd && poging < 8 {
 			w, _ := strconv.Atoi(resp.Header.Get("Retry-After"))
 			if w <= 0 {
 				w = 10
@@ -135,7 +138,7 @@ func (g *graph) get(ctx context.Context, u string, v any) error {
 			continue
 		}
 
-		if resp.StatusCode != 200 {
+		if resp.StatusCode != http.StatusOK {
 			var e struct {
 				Error struct{ Code, Message string }
 			}
@@ -275,7 +278,8 @@ func run(ctx context.Context, w io.Writer, users, uit string) error {
 	wg.Wait()
 
 	sort.SliceStable(res.Accounts, func(a, b int) bool {
-		return res.Accounts[a].Mailbox.Bytes+res.Accounts[a].OneDrive.Bytes > res.Accounts[b].Mailbox.Bytes+res.Accounts[b].OneDrive.Bytes
+		return res.Accounts[a].Mailbox.Bytes+res.Accounts[a].OneDrive.Bytes >
+			res.Accounts[b].Mailbox.Bytes+res.Accounts[b].OneDrive.Bytes
 	})
 
 	var tm, to Onderdeel

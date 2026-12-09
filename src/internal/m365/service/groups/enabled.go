@@ -3,11 +3,10 @@ package groups
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/pkg/filters"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/pkg/filters"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 func IsServiceEnabled(

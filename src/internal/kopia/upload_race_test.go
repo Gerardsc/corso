@@ -8,13 +8,12 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/kopia/kopia/snapshot/upload"
 	"github.com/stretchr/testify/assert"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 // TestCorsoProgress_ConcurrentCallbacks drives FinishedFile and

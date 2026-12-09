@@ -3,11 +3,10 @@ package sharepoint
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 type getSiteRooter interface {

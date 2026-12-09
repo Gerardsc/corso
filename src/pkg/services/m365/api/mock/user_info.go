@@ -1,9 +1,8 @@
 package mock
 
 import (
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 func UserSettings() models.Userable {

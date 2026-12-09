@@ -3,13 +3,12 @@ package operations
 import (
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/kopia"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/store"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/kopia"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/store"
 )
 
 // OpStatus describes the current status of an operation.

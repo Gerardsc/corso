@@ -3,9 +3,8 @@ package api
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
-
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 type GetAndSerializeItemer[INFO any] interface {

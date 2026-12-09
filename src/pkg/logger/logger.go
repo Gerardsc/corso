@@ -9,6 +9,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/str"
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo/logging"
 	"github.com/spf13/cobra"
@@ -16,8 +17,6 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/internal/common/str"
 )
 
 // Default location for writing logs, initialized in platform specific files

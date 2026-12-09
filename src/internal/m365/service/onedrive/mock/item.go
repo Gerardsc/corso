@@ -5,9 +5,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/extensions"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/extensions"
 )
 
 // ---------------------------------------------------------------------------

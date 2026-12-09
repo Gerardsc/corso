@@ -3,23 +3,22 @@ package sharepoint
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/drive"
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	"github.com/Gerardsc/corso/src/internal/m365/service/onedrive/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/m365/collection/drive"
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	"github.com/twyouens/corso/src/internal/m365/service/onedrive/mock"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 // ---------------------------------------------------------------------------

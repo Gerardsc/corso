@@ -8,11 +8,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/jwt"
+	"github.com/Gerardsc/corso/src/internal/common/pii"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/jwt"
-	"github.com/twyouens/corso/src/internal/common/pii"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 const (

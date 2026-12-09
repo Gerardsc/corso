@@ -5,10 +5,9 @@ import (
 	"io"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/metadata"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/metadata"
 )
 
 // Max number of items for which we will print details. If there are

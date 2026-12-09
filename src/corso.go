@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/twyouens/corso/src/cli"
+	"github.com/Gerardsc/corso/src/cli"
 )
 
 func main() {

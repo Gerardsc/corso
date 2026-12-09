@@ -6,10 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/model"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/model"
 )
 
 // TestValidateTags_RejectsReservedKeys proves a caller can never create a

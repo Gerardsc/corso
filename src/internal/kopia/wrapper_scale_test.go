@@ -5,19 +5,18 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	exchMock "github.com/Gerardsc/corso/src/internal/m365/service/exchange/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup/identity"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo/manifest"
 	"github.com/kopia/kopia/snapshot"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/data"
-	exchMock "github.com/twyouens/corso/src/internal/m365/service/exchange/mock"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup/identity"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 func BenchmarkHierarchyMerge(b *testing.B) {

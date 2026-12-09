@@ -8,9 +8,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/exp/slices"
 
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
 )
 
 // mustParsePath takes a string representing a resource path and returns a path

@@ -3,13 +3,12 @@ package utils
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control"
 )
 
 type ExportCfgUnitSuite struct {

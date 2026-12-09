@@ -6,21 +6,20 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/syncd"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/drive/metadata"
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	graphTD "github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/testdata"
 	"github.com/microsoftgraph/msgraph-sdk-go/drives"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/syncd"
-	"github.com/twyouens/corso/src/internal/m365/collection/drive/metadata"
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/path"
-	graphTD "github.com/twyouens/corso/src/pkg/services/m365/api/graph/testdata"
 )
 
 type PermissionsUnitTestSuite struct {

@@ -4,12 +4,11 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/pii"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/pii"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type URLUnitSuite struct {

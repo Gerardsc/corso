@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/twyouens/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
 )
 
 // Order of fields to fill in:

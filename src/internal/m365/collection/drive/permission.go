@@ -3,20 +3,19 @@ package drive
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/syncd"
+	"github.com/Gerardsc/corso/src/internal/data"
+	odmetadata "github.com/Gerardsc/corso/src/internal/m365/collection/drive/metadata"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/metadata"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/drives"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/syncd"
-	"github.com/twyouens/corso/src/internal/data"
-	odmetadata "github.com/twyouens/corso/src/internal/m365/collection/drive/metadata"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/metadata"
 )
 
 // empty string is used to indicate that a permission cannot be restored

@@ -5,11 +5,10 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 // TestBus_FailureReadDuringConcurrentAdds reads Failure() on a fail-fast

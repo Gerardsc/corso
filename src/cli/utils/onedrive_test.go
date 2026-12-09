@@ -3,12 +3,11 @@ package utils_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 type OneDriveUtilsSuite struct {

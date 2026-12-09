@@ -3,18 +3,17 @@ package backup
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/utils/testdata"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	dtd "github.com/Gerardsc/corso/src/pkg/backup/details/testdata"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/utils/testdata"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	dtd "github.com/twyouens/corso/src/pkg/backup/details/testdata"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 type BackupUnitSuite struct {

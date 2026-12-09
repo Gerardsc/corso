@@ -1,10 +1,9 @@
 package api
 
 import (
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/internal/common/tform"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/internal/common/tform"
 )
 
 type MailboxInfo struct {

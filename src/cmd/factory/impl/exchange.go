@@ -1,17 +1,16 @@
 package impl
 
 import (
+	. "github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	exchMock "github.com/Gerardsc/corso/src/internal/m365/service/exchange/mock"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/spf13/cobra"
-
-	. "github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/cli/utils"
-	exchMock "github.com/twyouens/corso/src/internal/m365/service/exchange/mock"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 var (

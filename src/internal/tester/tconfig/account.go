@@ -3,11 +3,10 @@ package tconfig
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/credentials"
 )
 
 var M365AcctCredEnvs = []string{

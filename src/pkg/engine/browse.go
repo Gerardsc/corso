@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/repository"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/repository"
 )
 
 // Browse: listing what a backup point contains (RES-1, RES-2).

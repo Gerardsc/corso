@@ -1,7 +1,7 @@
 package stub
 
 import (
-	"github.com/twyouens/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
 )
 
 func ItemInfo() details.ItemInfo {

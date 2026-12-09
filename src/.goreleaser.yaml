@@ -13,7 +13,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-          - -X 'github.com/twyouens/corso/src/internal/version.Version={{.Env.CORSO_VERSION}}'
+          - -X 'github.com/Gerardsc/corso/src/internal/version.Version={{.Env.CORSO_VERSION}}'
 
 archives:
   # this name template makes the OS and Arch compatible with the results of uname.

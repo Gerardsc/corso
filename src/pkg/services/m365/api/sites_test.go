@@ -4,18 +4,17 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/errs/core"
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 type SitesUnitSuite struct {

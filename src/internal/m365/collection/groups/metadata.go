@@ -4,13 +4,12 @@ import (
 	"context"
 	"encoding/json"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/backup/metadata"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/backup/metadata"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // ParseMetadataCollections produces a map of structs holding delta

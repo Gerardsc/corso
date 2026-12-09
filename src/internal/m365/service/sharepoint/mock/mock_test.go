@@ -3,15 +3,14 @@ package mock
 import (
 	"testing"
 
+	betaAPI "github.com/Gerardsc/corso/src/internal/m365/service/sharepoint/api"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	kioser "github.com/microsoft/kiota-serialization-json-go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	betaAPI "github.com/twyouens/corso/src/internal/m365/service/sharepoint/api"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 type MockSuite struct {

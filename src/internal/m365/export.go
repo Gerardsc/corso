@@ -1,14 +1,13 @@
 package m365
 
 import (
+	"github.com/Gerardsc/corso/src/internal/m365/service/exchange"
+	"github.com/Gerardsc/corso/src/internal/m365/service/groups"
+	"github.com/Gerardsc/corso/src/internal/m365/service/onedrive"
+	"github.com/Gerardsc/corso/src/internal/m365/service/sharepoint"
+	"github.com/Gerardsc/corso/src/internal/operations/inject"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/m365/service/exchange"
-	"github.com/twyouens/corso/src/internal/m365/service/groups"
-	"github.com/twyouens/corso/src/internal/m365/service/onedrive"
-	"github.com/twyouens/corso/src/internal/m365/service/sharepoint"
-	"github.com/twyouens/corso/src/internal/operations/inject"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // NewServiceHandler returns an instance of a struct capable of running various

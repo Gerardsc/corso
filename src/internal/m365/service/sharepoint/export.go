@@ -3,22 +3,21 @@ package sharepoint
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/drive"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/site"
+	"github.com/Gerardsc/corso/src/internal/m365/resource"
+	"github.com/Gerardsc/corso/src/internal/operations/inject"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/export"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/metrics"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/m365/collection/drive"
-	"github.com/twyouens/corso/src/internal/m365/collection/site"
-	"github.com/twyouens/corso/src/internal/m365/resource"
-	"github.com/twyouens/corso/src/internal/operations/inject"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/export"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/metrics"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 var _ inject.ServiceHandler = &sharepointHandler{}

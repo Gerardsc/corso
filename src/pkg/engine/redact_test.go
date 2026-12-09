@@ -7,17 +7,16 @@ import (
 	"log/slog"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/storage"
 )
 
 // TestRepositoryConfig_NeverLeaksCredentials proves a RepositoryConfig

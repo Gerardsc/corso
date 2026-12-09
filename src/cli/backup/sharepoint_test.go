@@ -4,20 +4,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	flagsTD "github.com/Gerardsc/corso/src/cli/flags/testdata"
+	cliTD "github.com/Gerardsc/corso/src/cli/testdata"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	flagsTD "github.com/twyouens/corso/src/cli/flags/testdata"
-	cliTD "github.com/twyouens/corso/src/cli/testdata"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 type SharePointUnitSuite struct {

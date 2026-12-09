@@ -1,4 +1,4 @@
-module github.com/twyouens/corso/src
+module github.com/Gerardsc/corso/src
 
 go 1.27
 

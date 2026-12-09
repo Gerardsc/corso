@@ -4,9 +4,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/metrics"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/metrics"
 )
 
 // ---------------------------------------------------------------------------

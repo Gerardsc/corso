@@ -9,15 +9,14 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/Gerardsc/corso/src/internal/common/color"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"github.com/dustin/go-humanize"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 	"github.com/vbauerster/mpb/v8"
 	"github.com/vbauerster/mpb/v8/decor"
-
-	"github.com/twyouens/corso/src/internal/common/color"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 const (

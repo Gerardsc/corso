@@ -5,12 +5,11 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/selectors"
 )
 
 type SharePointOpts struct {

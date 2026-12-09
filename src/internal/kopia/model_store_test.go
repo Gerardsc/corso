@@ -6,6 +6,13 @@ import (
 	"testing"
 	"time"
 
+	strTD "github.com/Gerardsc/corso/src/internal/common/str/testdata"
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/model"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
 	"github.com/kopia/kopia/repo"
@@ -13,14 +20,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	strTD "github.com/twyouens/corso/src/internal/common/str/testdata"
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/model"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 type fooModel struct {

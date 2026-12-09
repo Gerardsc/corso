@@ -5,12 +5,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/twyouens/corso/src/internal/events"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/repository"
-	"github.com/twyouens/corso/src/pkg/storage"
+	"github.com/Gerardsc/corso/src/internal/events"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/repository"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 )
 
 // ErrRepositoryExists is returned by InitializeRepository when a

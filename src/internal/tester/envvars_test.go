@@ -7,10 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 // recordingT is a require.TestingT that records a failure instead of

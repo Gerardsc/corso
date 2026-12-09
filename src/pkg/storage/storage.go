@@ -4,11 +4,10 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/Gerardsc/corso/src/internal/common"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cast"
-
-	"github.com/twyouens/corso/src/internal/common"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 var ErrVerifyingConfigStorage = clues.New("verifying configs in corso config file")

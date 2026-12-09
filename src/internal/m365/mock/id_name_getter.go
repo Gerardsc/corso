@@ -3,7 +3,7 @@ package mock
 import (
 	"context"
 
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 )
 
 type IDNameGetter struct {

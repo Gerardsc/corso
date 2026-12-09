@@ -4,12 +4,11 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 type M365IntgSuite struct {

@@ -21,14 +21,14 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/twyouens/corso/src/internal/common/crash"
-	"github.com/twyouens/corso/src/internal/seed"
-	"github.com/twyouens/corso/src/pkg/account"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
+	"github.com/Gerardsc/corso/src/internal/common/crash"
+	"github.com/Gerardsc/corso/src/internal/seed"
+	"github.com/Gerardsc/corso/src/pkg/account"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 )
 
 func main() {

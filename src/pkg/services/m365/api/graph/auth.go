@@ -6,11 +6,10 @@ import (
 	"net/url"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+	"github.com/Gerardsc/corso/src/pkg/account"
 	"github.com/alcionai/clues"
 	abstractions "github.com/microsoft/kiota-abstractions-go"
 	kauth "github.com/microsoft/kiota-authentication-azure-go"
-
-	"github.com/twyouens/corso/src/pkg/account"
 )
 
 func GetAuth(tenant, client, secret string) (*kauth.AzureIdentityAuthenticationProvider, error) {

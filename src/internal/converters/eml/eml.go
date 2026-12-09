@@ -16,16 +16,15 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/internal/converters/ics"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/groups/metadata"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	mail "github.com/xhit/go-simple-mail/v2"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/internal/converters/ics"
-	"github.com/twyouens/corso/src/internal/m365/collection/groups/metadata"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 const (

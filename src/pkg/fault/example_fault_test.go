@@ -4,9 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/pkg/fault"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/fault"
 )
 
 // ---------------------------------------------------------------------------

@@ -5,10 +5,9 @@ import (
 	"reflect"
 	"slices"
 
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/pkg/credentials"
 )
 
 // config exported name consts

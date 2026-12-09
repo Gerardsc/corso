@@ -3,9 +3,8 @@ package exchange
 import (
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
 )
 
 type attendee struct {

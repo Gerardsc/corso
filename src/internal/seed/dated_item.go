@@ -3,7 +3,7 @@ package seed
 import (
 	"time"
 
-	"github.com/twyouens/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
 )
 
 // datedItem is the shape every Graph object this package builds a dated

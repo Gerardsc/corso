@@ -3,10 +3,9 @@ package flags
 import (
 	"strconv"
 
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/storage"
 )
 
 // S3 bucket flags

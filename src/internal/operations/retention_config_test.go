@@ -3,18 +3,17 @@ package operations
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	strTD "github.com/Gerardsc/corso/src/internal/common/str/testdata"
+	"github.com/Gerardsc/corso/src/internal/kopia"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	strTD "github.com/twyouens/corso/src/internal/common/str/testdata"
-	"github.com/twyouens/corso/src/internal/kopia"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 type RetentionConfigOpIntegrationSuite struct {

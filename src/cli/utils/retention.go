@@ -3,12 +3,11 @@ package utils
 import (
 	"time"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/control/repository"
 )
 
 type retentionCfgOpts struct {

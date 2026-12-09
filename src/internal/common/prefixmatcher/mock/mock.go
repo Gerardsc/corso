@@ -3,10 +3,9 @@ package mock
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/prefixmatcher"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/common/prefixmatcher"
 )
 
 var _ prefixmatcher.StringSetReader = &PrefixMap{}

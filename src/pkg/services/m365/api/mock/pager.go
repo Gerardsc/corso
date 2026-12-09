@@ -3,9 +3,8 @@ package mock
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/pagers"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/services/m365/api/pagers"
 )
 
 var (

@@ -1,9 +1,8 @@
 package account
 
 import (
+	"github.com/Gerardsc/corso/src/internal/common"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common"
 )
 
 type accountProvider int

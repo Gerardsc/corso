@@ -3,11 +3,10 @@ package details
 import (
 	"time"
 
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"github.com/dustin/go-humanize"
-
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // NewOneDriveLocationIDer builds a LocationIDer for the drive and folder path.

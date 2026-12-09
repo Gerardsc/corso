@@ -3,10 +3,9 @@ package details
 import (
 	"sync"
 
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 // Builder should be used to create a details model.

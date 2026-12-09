@@ -3,12 +3,11 @@ package prefixmatcher_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/prefixmatcher"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/internal/common/prefixmatcher"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type StringSetUnitSuite struct {

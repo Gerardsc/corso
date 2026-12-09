@@ -5,11 +5,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/sanitize"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/sanitize"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type SanitizeJSONUnitSuite struct {

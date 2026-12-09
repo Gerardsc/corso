@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/twyouens/corso/src/pkg/errs/core"
+	"github.com/Gerardsc/corso/src/pkg/errs/core"
 )
 
 // This file holds the seeder's one idempotency mechanism: find-or-create.

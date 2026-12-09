@@ -1,8 +1,8 @@
 package control
 
 import (
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	"github.com/twyouens/corso/src/pkg/extensions"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	"github.com/Gerardsc/corso/src/pkg/extensions"
 )
 
 // Options holds the optional configurations for a process

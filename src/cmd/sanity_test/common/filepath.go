@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/twyouens/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/path"
 )
 
 func BuildFilepathSanitree(

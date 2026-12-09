@@ -3,9 +3,8 @@ package mock
 import (
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
 )
 
 var _ idname.Provider = &in{}

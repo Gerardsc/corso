@@ -7,9 +7,8 @@ import (
 	"context"
 	"syscall"
 
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/armon/go-metrics"
-
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 func signalDump(ctx context.Context) {

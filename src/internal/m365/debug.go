@@ -3,16 +3,15 @@ package m365
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/drive"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/exchange"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/groups"
+	"github.com/Gerardsc/corso/src/internal/m365/collection/teamschats"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/store"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/data"
-	"github.com/twyouens/corso/src/internal/m365/collection/drive"
-	"github.com/twyouens/corso/src/internal/m365/collection/exchange"
-	"github.com/twyouens/corso/src/internal/m365/collection/groups"
-	"github.com/twyouens/corso/src/internal/m365/collection/teamschats"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/store"
 )
 
 func (ctrl *Controller) DeserializeMetadataFiles(

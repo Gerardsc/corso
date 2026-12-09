@@ -14,7 +14,7 @@ else in `src/pkg` is either a type `pkg/engine` needs as input (`pkg/account`,
 module cannot name, and it has none of `pkg/engine`'s guard rails. Import
 `pkg/engine`.
 
-- Reference documentation: `go doc github.com/twyouens/corso/src/pkg/engine`
+- Reference documentation: `go doc github.com/Gerardsc/corso/src/pkg/engine`
   (run `cd src && GOWORK=off GO111MODULE=on go doc -all ./pkg/engine`). Every
   type and field carries its own doc comment; this guide does not repeat them.
 - Compiled examples: `src/pkg/engine/example_test.go`. Every snippet below is
@@ -25,7 +25,7 @@ module cannot name, and it has none of `pkg/engine`'s guard rails. Import
 
 ## 1. Pinning a release
 
-The fork's module path is `github.com/twyouens/corso/src` and the module lives
+The fork's module path is `github.com/Gerardsc/corso/src` and the module lives
 in the repository's `src/` subdirectory, so **its version tags carry a `src/`
 prefix**: the release this guide documents is the git tag
 
@@ -41,10 +41,10 @@ wild.)
 k3ep pins it with one command, run from the k3ep repository root:
 
 ```sh
-go get github.com/twyouens/corso/src@v0.1.0
+go get github.com/Gerardsc/corso/src@v0.1.0
 ```
 
-That records the pin in **k3ep's `go.mod`** (a `require github.com/twyouens/corso/src v0.1.0`
+That records the pin in **k3ep's `go.mod`** (a `require github.com/Gerardsc/corso/src v0.1.0`
 line) and its checksums in **k3ep's `go.sum`**. Those two files are the only
 place the engine version is recorded, and they are what CI builds from. Do not
 add a `replace` directive to k3ep's `go.mod`, and do not pin by commit
@@ -64,12 +64,12 @@ is expensive to undo:
 | --- | --- |
 | git tag that must exist | `src/v0.1.0` |
 | module version Go resolves it as | `v0.1.0` |
-| command a consumer runs | `go get github.com/twyouens/corso/src@v0.1.0` |
+| command a consumer runs | `go get github.com/Gerardsc/corso/src@v0.1.0` |
 
 They differ because the module is defined in the repository's `src/`
 subdirectory. Go's own module reference puts it plainly: the module
 subdirectory "also serves as a prefix for semantic version tags". A bare
-`v0.1.0` tag is therefore not a version of `github.com/twyouens/corso/src` at
+`v0.1.0` tag is therefore not a version of `github.com/Gerardsc/corso/src` at
 all — Go ignores it, and `go get …@v0.1.0` fails to resolve. (`v0.1` is not a
 valid module version either: major, minor and patch are all required.)
 
@@ -866,7 +866,7 @@ module enginecheck
 
 go 1.27
 
-require github.com/twyouens/corso/src v0.1.0
+require github.com/Gerardsc/corso/src v0.1.0
 EOF
 cat > main.go <<'EOF'
 package main
@@ -875,7 +875,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/twyouens/corso/src/pkg/engine"
+	"github.com/Gerardsc/corso/src/pkg/engine"
 )
 
 func main() {
@@ -902,12 +902,12 @@ Then prove the other half, that the boundary holds:
 cat > internal_probe.go <<'EOF'
 package main
 
-import _ "github.com/twyouens/corso/src/internal/model"
+import _ "github.com/Gerardsc/corso/src/internal/model"
 EOF
 GOWORK=off GO111MODULE=on go build ./...   # must fail
 ```
 
-It fails with `use of internal package github.com/twyouens/corso/src/internal/model not allowed`.
+It fails with `use of internal package github.com/Gerardsc/corso/src/internal/model not allowed`.
 
 Chunk 0.8 ran exactly this against the release candidate, naming every exported
 symbol in `pkg/engine` — all 13 error values, both constructors, all nine

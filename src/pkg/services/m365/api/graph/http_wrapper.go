@@ -6,16 +6,15 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/events"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	khttp "github.com/microsoft/kiota-http-go"
 	"github.com/pkg/errors"
 	"golang.org/x/net/http2"
-
-	"github.com/twyouens/corso/src/internal/events"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // ---------------------------------------------------------------------------

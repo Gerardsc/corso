@@ -3,11 +3,10 @@ package kopia
 import (
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/prefixmatcher"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/prefixmatcher"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 type DetailsMergeInfoer interface {

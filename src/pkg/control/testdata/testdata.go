@@ -3,8 +3,8 @@ package testdata
 import (
 	"strings"
 
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
 )
 
 const RestoreFolderPrefix = "Corso_Test"

@@ -4,14 +4,13 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/m365/service/exchange"
+	"github.com/Gerardsc/corso/src/internal/m365/service/onedrive"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/m365/service/exchange"
-	"github.com/twyouens/corso/src/internal/m365/service/onedrive"
-	"github.com/twyouens/corso/src/pkg/fault"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 // UserNoInfo is the minimal information required to identify and display a user.

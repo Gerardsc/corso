@@ -5,13 +5,12 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 // TestNewPrefixedS3Storage_UsesTestConfiguration pins where the gated S3

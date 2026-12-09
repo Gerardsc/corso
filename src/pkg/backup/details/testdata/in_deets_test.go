@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
 
-	"github.com/twyouens/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester"
 )
 
 type LocSetUnitSuite struct {

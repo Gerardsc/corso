@@ -13,6 +13,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/converters/ics/tzdata"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	ics "github.com/arran4/golang-ical"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
@@ -20,10 +23,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/converters/ics/tzdata"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type ICSUnitSuite struct {

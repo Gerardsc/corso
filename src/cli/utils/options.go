@@ -1,9 +1,9 @@
 package utils
 
 import (
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/pkg/config"
-	"github.com/twyouens/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/pkg/config"
+	"github.com/Gerardsc/corso/src/pkg/control"
 )
 
 // Control produces the control options based on the user's flags.

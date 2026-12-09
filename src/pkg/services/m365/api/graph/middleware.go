@@ -8,15 +8,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/pii"
+	"github.com/Gerardsc/corso/src/internal/events"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	backoff "github.com/cenkalti/backoff/v4"
 	khttp "github.com/microsoft/kiota-http-go"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/internal/common/pii"
-	"github.com/twyouens/corso/src/internal/events"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 type nexter interface {

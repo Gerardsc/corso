@@ -16,21 +16,20 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/Gerardsc/corso/src/internal/common/idname"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/control"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
+	apiMock "github.com/Gerardsc/corso/src/pkg/services/m365/api/mock"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/pagers"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/custom"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/drives"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/idname"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/control"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
-	apiMock "github.com/twyouens/corso/src/pkg/services/m365/api/mock"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/pagers"
-	"github.com/twyouens/corso/src/pkg/services/m365/custom"
 )
 
 // ---------------------------------------------------------------------------

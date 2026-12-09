@@ -7,12 +7,11 @@ import (
 	"io"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/color"
+	"github.com/Gerardsc/corso/src/internal/observe"
 	"github.com/spf13/cobra"
 	"github.com/tidwall/pretty"
 	"github.com/tomlazar/table"
-
-	"github.com/twyouens/corso/src/internal/common/color"
-	"github.com/twyouens/corso/src/internal/observe"
 )
 
 var (

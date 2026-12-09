@@ -9,17 +9,16 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/common/str"
+	"github.com/Gerardsc/corso/src/internal/converters/ics/tzdata"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/logger"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	ics "github.com/arran4/golang-ical"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"jaytaylor.com/html2text"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/common/str"
-	"github.com/twyouens/corso/src/internal/converters/ics/tzdata"
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/logger"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 // This package is used to convert json response from graph to ics

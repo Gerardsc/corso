@@ -13,8 +13,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/internal/tester"
 )
 
 // StubRootCmd builds a stub cobra command to be used as

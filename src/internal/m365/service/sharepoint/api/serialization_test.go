@@ -3,15 +3,14 @@ package api
 import (
 	"testing"
 
+	spMock "github.com/Gerardsc/corso/src/internal/m365/service/sharepoint/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/alcionai/clues"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	spMock "github.com/twyouens/corso/src/internal/m365/service/sharepoint/mock"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type SerializationUnitSuite struct {

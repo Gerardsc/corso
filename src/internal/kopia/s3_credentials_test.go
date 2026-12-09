@@ -3,13 +3,12 @@ package kopia
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/storage"
+	storeTD "github.com/Gerardsc/corso/src/pkg/storage/testdata"
 	"github.com/stretchr/testify/assert"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/storage"
-	storeTD "github.com/twyouens/corso/src/pkg/storage/testdata"
 )
 
 // TestS3BlobStorage_RefusesCredentialLessConfig drives chunk 0.6's

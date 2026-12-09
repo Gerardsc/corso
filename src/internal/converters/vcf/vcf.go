@@ -4,12 +4,11 @@ import (
 	"bytes"
 	"context"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/emersion/go-vcard"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 // This package helps convert the json response backed up from graph

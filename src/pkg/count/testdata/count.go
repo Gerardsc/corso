@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/twyouens/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/count"
 )
 
 type Expected map[count.Key]int64

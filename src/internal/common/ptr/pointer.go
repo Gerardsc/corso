@@ -3,7 +3,7 @@ package ptr
 import (
 	"time"
 
-	"github.com/twyouens/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
 )
 
 // ptr package is a common package used for pointer

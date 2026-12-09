@@ -7,12 +7,11 @@ import (
 	"io"
 	"sync"
 
+	"github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/maps"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // temporary hack identifier

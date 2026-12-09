@@ -7,9 +7,8 @@ import (
 	"runtime/debug"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 // Recovery provides a deferrable func that can be called

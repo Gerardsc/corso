@@ -1,9 +1,8 @@
 package flags
 
 import (
+	"github.com/Gerardsc/corso/src/pkg/control"
 	"github.com/spf13/cobra"
-
-	"github.com/twyouens/corso/src/pkg/control"
 )
 
 const (

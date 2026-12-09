@@ -1,10 +1,9 @@
 package exchange
 
 import (
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
 )
 
 // checkIDAndName is a helper function to ensure that

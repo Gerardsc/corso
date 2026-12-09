@@ -6,11 +6,10 @@ import (
 	"runtime/trace"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/alcionai/clues"
 	"github.com/aws/aws-xray-sdk-go/xray"
 	"github.com/aws/aws-xray-sdk-go/xraylog"
-
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 var localRun bool

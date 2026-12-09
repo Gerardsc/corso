@@ -3,17 +3,16 @@ package repo
 import (
 	"strings"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
+	. "github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/internal/events"
+	"github.com/Gerardsc/corso/src/pkg/control/repository"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	repo "github.com/Gerardsc/corso/src/pkg/repository"
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
 	"golang.org/x/exp/maps"
-
-	"github.com/twyouens/corso/src/cli/flags"
-	. "github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/internal/events"
-	"github.com/twyouens/corso/src/pkg/control/repository"
-	"github.com/twyouens/corso/src/pkg/path"
-	repo "github.com/twyouens/corso/src/pkg/repository"
 )
 
 const (

@@ -5,16 +5,15 @@ import (
 	"fmt"
 	"strings"
 
+	odmetadata "github.com/Gerardsc/corso/src/internal/m365/collection/drive/metadata"
+	odConsts "github.com/Gerardsc/corso/src/internal/m365/service/onedrive/consts"
+	m365Stub "github.com/Gerardsc/corso/src/internal/m365/stub"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/metadata"
 	"github.com/alcionai/clues"
 	"github.com/google/uuid"
-
-	odmetadata "github.com/twyouens/corso/src/internal/m365/collection/drive/metadata"
-	odConsts "github.com/twyouens/corso/src/internal/m365/service/onedrive/consts"
-	m365Stub "github.com/twyouens/corso/src/internal/m365/stub"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/metadata"
 )
 
 // For any version post this(inclusive), we expect to be using IDs for

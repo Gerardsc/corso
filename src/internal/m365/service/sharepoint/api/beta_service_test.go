@@ -3,16 +3,15 @@ package api
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/count"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/betasdk/models"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/count"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/betasdk/models"
 )
 
 type BetaUnitSuite struct {

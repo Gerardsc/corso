@@ -6,7 +6,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/twyouens/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/cli/flags"
 )
 
 func PreparedLibraryFlags() []string {

@@ -6,15 +6,14 @@ import (
 	"io"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/data"
+	dataMock "github.com/Gerardsc/corso/src/internal/data/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/version"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/metadata"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/data"
-	dataMock "github.com/twyouens/corso/src/internal/data/mock"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/version"
-	"github.com/twyouens/corso/src/pkg/services/m365/api/graph/metadata"
 )
 
 type ExportUnitSuite struct {

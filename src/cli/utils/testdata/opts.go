@@ -7,17 +7,17 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/twyouens/corso/src/cli/flags"
-	"github.com/twyouens/corso/src/cli/utils"
-	"github.com/twyouens/corso/src/pkg/backup"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	"github.com/twyouens/corso/src/pkg/backup/details/testdata"
-	"github.com/twyouens/corso/src/pkg/dttm"
-	"github.com/twyouens/corso/src/pkg/fault"
-	ftd "github.com/twyouens/corso/src/pkg/fault/testdata"
-	"github.com/twyouens/corso/src/pkg/path"
-	"github.com/twyouens/corso/src/pkg/selectors"
-	"github.com/twyouens/corso/src/pkg/store"
+	"github.com/Gerardsc/corso/src/cli/flags"
+	"github.com/Gerardsc/corso/src/cli/utils"
+	"github.com/Gerardsc/corso/src/pkg/backup"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	"github.com/Gerardsc/corso/src/pkg/backup/details/testdata"
+	"github.com/Gerardsc/corso/src/pkg/dttm"
+	"github.com/Gerardsc/corso/src/pkg/fault"
+	ftd "github.com/Gerardsc/corso/src/pkg/fault/testdata"
+	"github.com/Gerardsc/corso/src/pkg/path"
+	"github.com/Gerardsc/corso/src/pkg/selectors"
+	"github.com/Gerardsc/corso/src/pkg/store"
 )
 
 type ExchangeOptionsTest struct {

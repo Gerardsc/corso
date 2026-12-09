@@ -4,11 +4,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/Gerardsc/corso/src/internal/common/pii"
+	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/internal/common/pii"
-	"github.com/twyouens/corso/src/pkg/path"
 )
 
 type comparator string

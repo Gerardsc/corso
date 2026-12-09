@@ -5,13 +5,12 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/Gerardsc/corso/src/pkg/dttm"
 	"github.com/alcionai/clues"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/pkg/dttm"
 )
 
 //nolint:lll

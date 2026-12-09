@@ -4,20 +4,19 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	exchMock "github.com/Gerardsc/corso/src/internal/m365/service/exchange/mock"
+	stub "github.com/Gerardsc/corso/src/internal/m365/service/groups/mock"
+	"github.com/Gerardsc/corso/src/internal/tester"
+	"github.com/Gerardsc/corso/src/internal/tester/tconfig"
+	"github.com/Gerardsc/corso/src/pkg/backup/details"
+	graphTD "github.com/Gerardsc/corso/src/pkg/services/m365/api/graph/testdata"
 	"github.com/alcionai/clues"
 	"github.com/h2non/gock"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	exchMock "github.com/twyouens/corso/src/internal/m365/service/exchange/mock"
-	stub "github.com/twyouens/corso/src/internal/m365/service/groups/mock"
-	"github.com/twyouens/corso/src/internal/tester"
-	"github.com/twyouens/corso/src/internal/tester/tconfig"
-	"github.com/twyouens/corso/src/pkg/backup/details"
-	graphTD "github.com/twyouens/corso/src/pkg/services/m365/api/graph/testdata"
 )
 
 // called by the pager test, since it is already enumerating

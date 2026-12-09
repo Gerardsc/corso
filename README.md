@@ -12,6 +12,7 @@
 > - **`Containerfile.okd`**: statisch, distroless image dat als willekeurige UID draait (OpenShift/OKD).
 >
 > Bouwen: `podman build -t corso-fork --build-arg VERSIE=$(git rev-parse --short HEAD) -f Containerfile.okd .`
+> Als Go-module: `go get github.com/Gerardsc/corso/src@main` (de modulenaam is sinds 2026-12 `github.com/Gerardsc/corso/src`).
 >
 > *English:* this fork adds a live HTTP progress page and an `inventaris` (inventory) command, and runs in
 > production on OKD. English versions of both features are offered upstream as
@@ -28,7 +29,7 @@
 >   shapes, the operational contract a caller has to know, the `go.work`
 >   instructions for local development across repositories, and the `go get`
 >   line that pins a release.
-> - **Pin a release:** `go get github.com/twyouens/corso/src@v0.1.0` (the module
+> - **Pin a release:** `go get github.com/twyouens/corso/src@v0.1.0` (upstream; the module
 >   lives in `src/`, so its git tags carry that prefix: `src/v0.1.0`).
 > - **Reference:** `cd src && GOWORK=off GO111MODULE=on go doc -all ./pkg/engine`.
 > - **Examples:** `src/pkg/engine/example_test.go` (compiled) and

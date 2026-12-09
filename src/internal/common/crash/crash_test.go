@@ -3,12 +3,11 @@ package crash_test
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/internal/common/crash"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/crash"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type CrashTestDummySuite struct {

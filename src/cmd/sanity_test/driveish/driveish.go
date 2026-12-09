@@ -3,13 +3,12 @@ package driveish
 import (
 	"context"
 
+	"github.com/Gerardsc/corso/src/cmd/sanity_test/common"
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/pkg/services/m365/api"
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"golang.org/x/exp/slices"
-
-	"github.com/twyouens/corso/src/cmd/sanity_test/common"
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/pkg/services/m365/api"
 )
 
 const (

@@ -4,12 +4,11 @@ import (
 	"context"
 	"os"
 
+	. "github.com/Gerardsc/corso/src/cli/print"
+	"github.com/Gerardsc/corso/src/cmd/factory/impl"
+	"github.com/Gerardsc/corso/src/internal/common/crash"
+	"github.com/Gerardsc/corso/src/pkg/logger"
 	"github.com/spf13/cobra"
-
-	. "github.com/twyouens/corso/src/cli/print"
-	"github.com/twyouens/corso/src/cmd/factory/impl"
-	"github.com/twyouens/corso/src/internal/common/crash"
-	"github.com/twyouens/corso/src/pkg/logger"
 )
 
 var factoryCmd = &cobra.Command{

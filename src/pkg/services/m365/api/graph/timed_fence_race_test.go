@@ -5,11 +5,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/alcionai/clues"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 // timerCount reads the number of outstanding fence timers under the fence's

@@ -3,11 +3,10 @@ package engine
 import (
 	"testing"
 
+	"github.com/Gerardsc/corso/src/pkg/credentials"
+	"github.com/Gerardsc/corso/src/pkg/storage"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/twyouens/corso/src/pkg/credentials"
-	"github.com/twyouens/corso/src/pkg/storage"
 )
 
 // TestValidateStorageCredentials proves chunk 0.6's review fix: an S3

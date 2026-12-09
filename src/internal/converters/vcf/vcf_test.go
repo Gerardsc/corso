@@ -5,15 +5,14 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Gerardsc/corso/src/internal/common/ptr"
+	"github.com/Gerardsc/corso/src/internal/converters/vcf/testdata"
+	"github.com/Gerardsc/corso/src/internal/tester"
 	kjson "github.com/microsoft/kiota-serialization-json-go"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
-
-	"github.com/twyouens/corso/src/internal/common/ptr"
-	"github.com/twyouens/corso/src/internal/converters/vcf/testdata"
-	"github.com/twyouens/corso/src/internal/tester"
 )
 
 type VCFUnitSuite struct {
