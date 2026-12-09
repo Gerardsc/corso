@@ -1,0 +1,100 @@
+# Wachtbeurt: nooit twee Corso-backupruns tegelijk.
+#
+# Waarom: Microsoft Graph staat per app maar een paar gelijktijdige verbindingen per mailbox toe
+# ("Application is over its MailboxConcurrency limit", HTTP 429). Loopt een geplande run terwijl een
+# eerdere (bv. handmatige) run nog bezig is, dan eindigen mailboxen in "partial success".
+# CronJob.concurrencyPolicy: Forbid helpt daar niet tegen: die kijkt alleen naar jobs van dezelfde CronJob.
+#
+# Hoe: de eerste initContainer kijkt welke pods met label app=corso-run nog lopen. Is er een OUDERE run actief,
+# dan wacht hij (elke 5 minuten opnieuw kijken, maximaal 20 uur) en start pas daarna de backupstappen.
+# De pod heeft alleen leesrecht op pods in zijn eigen namespace nodig.
+#
+# Gebruik: pas namespace, image en de backupstap(pen) aan; zet label app=corso-run op ELKE run-pod,
+# ook op handmatige jobs (bv. 'oc create job --from=cronjob/corso-backup').
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: corso-run
+  namespace: corso
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: corso-run-pods-lezen
+  namespace: corso
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: corso-run-pods-lezen
+  namespace: corso
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: corso-run-pods-lezen
+subjects:
+  - kind: ServiceAccount
+    name: corso-run
+    namespace: corso
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: corso-backup
+  namespace: corso
+spec:
+  schedule: "30 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app: corso-run
+        spec:
+          serviceAccountName: corso-run
+          restartPolicy: Never
+          initContainers:
+            - name: wachtbeurt
+              image: docker.io/library/python:3.12-alpine
+              resources:
+                requests: {cpu: 10m, memory: 32Mi}
+                limits: {memory: 64Mi}
+              command:
+                - python3
+                - -u
+                - -c
+                - |
+                  import json, os, ssl, time, urllib.request
+                  sa = "/var/run/secrets/kubernetes.io/serviceaccount"
+                  ns = open(sa + "/namespace").read().strip()
+                  t = open(sa + "/token").read()
+                  ctx = ssl.create_default_context(cafile=sa + "/ca.crt")
+                  u = f"https://kubernetes.default.svc/api/v1/namespaces/{ns}/pods?labelSelector=app%3Dcorso-run"
+                  ik = os.environ["HOSTNAME"]; start = time.time()
+                  while True:
+                      req = urllib.request.Request(u, headers={"Authorization": "Bearer " + t})
+                      ps = json.load(urllib.request.urlopen(req, context=ctx))["items"]
+                      mij = [p for p in ps if p["metadata"]["name"] == ik][0]["metadata"]["creationTimestamp"]
+                      ouder = [p["metadata"]["name"] for p in ps
+                               if p["metadata"]["name"] != ik
+                               and p["status"].get("phase") in ("Pending", "Running")
+                               and p["metadata"]["creationTimestamp"] < mij]
+                      if not ouder:
+                          print("geen andere run actief, start"); break
+                      if time.time() - start > 20 * 3600:
+                          print("na 20 uur nog steeds bezig:", ouder, "- toch starten"); break
+                      print("wacht op", ouder, flush=True); time.sleep(300)
+            # Daarna de eigen backupstappen, bv.:
+            # - name: exchange
+            #   image: <jouw corso-fork-image>
+            #   args: ["backup", "create", "exchange", "--mailbox", "..."]
+          containers:
+            - name: klaar
+              image: docker.io/library/busybox:1.37-uclibc
+              command: ["echo", "run klaar"]

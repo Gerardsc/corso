@@ -10,6 +10,8 @@
 > - **`corso inventaris --users a,b [--json pad]`**: vóór de backup per account de grootte en het aantal items
 >   van mailbox en OneDrive, met de reden als Microsoft een account weigert. Code: `src/cli/inventaris/`.
 > - **`Containerfile.okd`**: statisch, distroless image dat als willekeurige UID draait (OpenShift/OKD).
+> - **`deploy/okd/wachtbeurt.yaml`**: voorbeeld-CronJob waarin een nieuwe run wacht tot een lopende run klaar is,
+>   zodat Microsoft niet weigert met "MailboxConcurrency limit" (twee runs tegelijk op dezelfde mailboxen).
 >
 > Bouwen: `podman build -t corso-fork --build-arg VERSIE=$(git rev-parse --short HEAD) -f Containerfile.okd .`
 > Als Go-module: `go get github.com/Gerardsc/corso/src@main` (de modulenaam is sinds 2026-12 `github.com/Gerardsc/corso/src`).
