@@ -1,3 +1,22 @@
+> [!NOTE]
+> **Deze fork: [Gerardsc/corso](https://github.com/Gerardsc/corso)** (branch `main`) is de broncode zoals die
+> dagelijks in productie draait als Microsoft 365-backup op een eigen OKD/Kubernetes-cluster.
+> Gebaseerd op [twyouens/corso](https://github.com/twyouens/corso), zelf een fork van [alcionai/corso](https://github.com/alcionai/corso).
+> Licentie ongewijzigd: Apache 2.0 (zie `LICENSE`).
+>
+> Toevoegingen in deze fork:
+> - **Live voortgangspagina** (`CORSO_WEB_ADDR=:8080`): items en MB klaar t.o.v. totaal, snelheid over de
+>   laatste 1/5/10/30/60 minuten en verwachte eindtijd. Code: `src/internal/observe/web.go`.
+> - **`corso inventaris --users a,b [--json pad]`**: vóór de backup per account de grootte en het aantal items
+>   van mailbox en OneDrive, met de reden als Microsoft een account weigert. Code: `src/cli/inventaris/`.
+> - **`Containerfile.okd`**: statisch, distroless image dat als willekeurige UID draait (OpenShift/OKD).
+>
+> Bouwen: `podman build -t corso-fork --build-arg VERSIE=$(git rev-parse --short HEAD) -f Containerfile.okd .`
+>
+> *English:* this fork adds a live HTTP progress page and an `inventaris` (inventory) command, and runs in
+> production on OKD. English versions of both features are offered upstream as
+> [twyouens/corso#16](https://github.com/twyouens/corso/pull/16) and [#17](https://github.com/twyouens/corso/pull/17).
+
 > [!IMPORTANT]
 > **Using this fork as a Go library.** `src/pkg/engine` is the library API this
 > fork exists to provide: open an encrypted Kopia repository with a

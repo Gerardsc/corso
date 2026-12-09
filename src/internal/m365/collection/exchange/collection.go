@@ -1,3 +1,4 @@
+// Gewijzigd in de fork github.com/Gerardsc/corso (2026-12): voortgangstellers voor de webvoortgang.
 // Package exchange provides support for retrieving M365 Exchange objects
 // from M365 servers using the Graph API. M365 object support centers
 // on the applications: Mail, Contacts, and Calendar.

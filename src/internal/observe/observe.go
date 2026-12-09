@@ -1,3 +1,4 @@
+// Gewijzigd in de fork github.com/Gerardsc/corso (2026-12): voortgangstellers voor de webvoortgang.
 package observe
 
 import (
