@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Exchange: one concurrency limit per mailbox, shared by items and attachments.**
+  Exchange Online allows each app 4 concurrent requests per mailbox. An
+  `api.Client`'s `Stable` (items) and `LargeItem` (attachments) services each had
+  their own semaphore of 4, so a mail backup could have 8 requests in flight and
+  Graph rejected the excess with `429 MailboxConcurrency` (seen in production:
+  2,411 rejections in 2.5 hours on one mailbox, about evenly split between
+  `messages/{id}` and `messages/{id}/attachments`). Every service an `api.Client`
+  builds - `Stable`, `LargeItem` and those from `Client.Service()` - now shares one
+  `graph.SharedThrottle`: one semaphore and one `Retry-After` fence, so a 429 on
+  one pauses them all. Separate `api.Client`s still do not share. New option
+  `graph.ShareThrottle`; tests in `graph/shared_throttle_test.go` show two clients
+  sharing a throttle never exceed the limit against a server that enforces it, and
+  that the test fails with separate limiters.
+- **Exchange: a throttled item is retried with longer waits instead of failing the
+  mailbox.** After the HTTP-level retries, an item fetch that is still
+  `ErrApplicationThrottled` is retried after 15 s, 30 s, 1, 2, 4 and 5 minutes. A
+  single such item used to be recorded as a failure, which discards the whole
+  mailbox backup; on large, busy mailboxes that happened on every run.
+  Cancellation is honoured while waiting.
 - **`pkg/storage` rejects a whitespace-only S3 bucket name** (`" "`, `"\t"`), the
   same rule `S3Config.validate()` already applied to the access and secret keys; it
   previously rejected only the empty string, so a blank-looking bucket validated

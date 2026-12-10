@@ -257,6 +257,50 @@ func (mw *RateLimiterMiddleware) Intercept(
 }
 
 // ---------------------------------------------------------------------------
+// Shared throttle state
+// ---------------------------------------------------------------------------
+
+// SharedThrottle holds the throttling state that several Graph clients must
+// share when they talk to the same mailbox on behalf of the same app.
+//
+// Exchange Online enforces its limits per app, per mailbox: at most 4
+// requests in flight at the same time ("MailboxConcurrency"), see
+// https://learn.microsoft.com/en-us/graph/throttling-limits#outlook-service-limits
+// An api.Client holds two kiota clients, Stable (items) and LargeItem
+// (attachments).  When each had its own semaphore of 4, a mail backup could
+// have 8 requests in flight against one mailbox, so Graph answered a large
+// share of them with 429 MailboxConcurrency.  Every rejected request still
+// counts against the app's limits and costs a Retry-After wait.
+//
+// Clients built with the same SharedThrottle (see ShareThrottle) pass through
+// one concurrency semaphore and one Retry-After fence, so together they stay
+// within the limit, and a 429 seen by one pauses the others too, as the
+// throttling guidance asks.
+type SharedThrottle struct {
+	once    sync.Once
+	limiter *concurrencyLimiterMiddleware
+	fence   *timedFence
+}
+
+// NewSharedThrottle returns an empty SharedThrottle.  Its capacity is fixed by
+// the first client built with it, from that client's ConcurrencyLimit.
+func NewSharedThrottle() *SharedThrottle {
+	return &SharedThrottle{}
+}
+
+// parts returns the shared limiter and fence, creating them on first use with
+// the given capacity.  Later callers get the same instances whatever capacity
+// they ask for: the point is that there is only one.
+func (st *SharedThrottle) parts(capacity int) (*concurrencyLimiterMiddleware, *timedFence) {
+	st.once.Do(func() {
+		st.limiter = generateConcurrencyLimiter(capacity)
+		st.fence = newTimedFence()
+	})
+
+	return st.limiter, st.fence
+}
+
+// ---------------------------------------------------------------------------
 // global throttle fencing
 // ---------------------------------------------------------------------------
 

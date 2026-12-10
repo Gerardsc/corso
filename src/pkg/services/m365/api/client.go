@@ -41,6 +41,10 @@ type Client struct {
 	counter *count.Bus
 
 	options control.Options
+
+	// throttle is shared by every graph service this client builds, so they
+	// stay within Exchange's per-mailbox concurrency limit together.
+	throttle *graph.SharedThrottle
 }
 
 // NewClient produces a new exchange api client.  Must be used in
@@ -60,9 +64,20 @@ func NewClient(
 	// process - two repositories, two tenants, two concurrent backups - each
 	// get their own semaphore at their own capacity, and a client that fails
 	// to build sets nothing for the clients built after it.
+	//
+	// The Stable and LargeItem services, and every service Client.Service()
+	// builds later, share one graph.SharedThrottle: one semaphore and one
+	// Retry-After fence.  Exchange limits each app to 4 concurrent requests
+	// per mailbox; with a semaphore per service, item fetches (Stable) and
+	// attachment fetches (LargeItem) could together have 8 in flight and
+	// Graph rejected the excess with 429 MailboxConcurrency.  It is appended
+	// last so a caller cannot split the services apart again.
+	shared := graph.NewSharedThrottle()
+
 	opts = append(
 		[]graph.Option{graph.ConcurrencyLimit(co.Parallelism.ItemFetch)},
 		opts...)
+	opts = append(opts, graph.ShareThrottle(shared))
 
 	s, err := NewService(creds, counter, opts...)
 	if err != nil {
@@ -100,6 +115,7 @@ func NewClient(
 		Requester:   rqr,
 		counter:     counter,
 		options:     co,
+		throttle:    shared,
 	}
 
 	return cli, nil
@@ -114,6 +130,13 @@ func (c Client) Service(
 	counter *count.Bus,
 	opts ...graph.Option,
 ) (graph.Servicer, error) {
+	if c.throttle != nil {
+		opts = append(
+			[]graph.Option{graph.ConcurrencyLimit(c.options.Parallelism.ItemFetch)},
+			opts...)
+		opts = append(opts, graph.ShareThrottle(c.throttle))
+	}
+
 	return NewService(c.Credentials, counter, opts...)
 }
 

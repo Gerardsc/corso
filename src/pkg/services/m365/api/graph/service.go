@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"time"
+	"unsafe"
 
 	"github.com/Gerardsc/corso/src/internal/common/crash"
 	"github.com/Gerardsc/corso/src/internal/common/idname"
@@ -206,6 +207,10 @@ type clientConfig struct {
 	// restates the configuration instead of checking it was honoured.
 	installedHTTPClient *http.Client
 
+	// sharedThrottle, when set, supplies the concurrency limiter and the
+	// Retry-After fence instead of building ones private to this client.
+	sharedThrottle *SharedThrottle
+
 	appendMiddleware []khttp.Middleware
 }
 
@@ -268,6 +273,16 @@ func Timeout(timeout time.Duration) Option {
 func ConcurrencyLimit(capacity int) Option {
 	return func(c *clientConfig) {
 		c.concurrencyLimit = clampConcurrencyLimit(capacity)
+	}
+}
+
+// ShareThrottle makes the client being built use the concurrency limiter and
+// Retry-After fence held by st, instead of its own.  Clients that reach the
+// same mailbox (api.Client's Stable, LargeItem and paged services) must share
+// one, or their limits add up.  See SharedThrottle.
+func ShareThrottle(st *SharedThrottle) Option {
+	return func(c *clientConfig) {
+		c.sharedThrottle = st
 	}
 }
 
@@ -359,18 +374,30 @@ func kiotaMiddlewares(
 		&LoggingMiddleware{},
 	}
 
-	// Every client gets its own concurrency limiter, sized from its own
-	// config.  This is unconditional on purpose: there is no way to build a
-	// Graph client here without one, and no way for one client's capacity to
-	// decide another's.  populateConfig defaults concurrencyLimit to
-	// maxConcurrentRequests, so even a zero-value clientConfig produces a
-	// usable semaphore rather than a nil one.
-	limiter := generateConcurrencyLimiter(cc.concurrencyLimit)
+	// Every client gets a concurrency limiter.  This is unconditional on
+	// purpose: there is no way to build a Graph client here without one.
+	// populateConfig defaults concurrencyLimit to maxConcurrentRequests, so
+	// even a zero-value clientConfig produces a usable semaphore.  Clients
+	// built with ShareThrottle use the shared limiter and fence, so that
+	// clients reaching the same mailbox stay within its limit together;
+	// all others get ones private to them.
+	var (
+		limiter *concurrencyLimiterMiddleware
+		fence   *timedFence
+	)
+
+	if cc.sharedThrottle != nil {
+		limiter, fence = cc.sharedThrottle.parts(cc.concurrencyLimit)
+	} else {
+		limiter = generateConcurrencyLimiter(cc.concurrencyLimit)
+		fence = newTimedFence()
+	}
+
 	cc.installedConcurrencyLimiter = limiter
 	mw = append(mw, limiter)
 
 	throttler := &throttlingMiddleware{
-		tf:      newTimedFence(),
+		tf:      fence,
 		counter: counter,
 	}
 
@@ -436,6 +463,17 @@ func wrapAdapter(gra *msgraphsdkgo.GraphRequestAdapter, cc *clientConfig) *adapt
 // capacity a particular client was built with, which is the whole point of
 // the capacity being per client; nothing in this fork's non-test code reads
 // it.
+// ThrottleIdentity reports the address of the concurrency limiter this
+// adapter's requests pass through, so a test can tell whether two adapters
+// share one.  Nothing in non-test code reads it.
+func (aw *adapterWrap) ThrottleIdentity() uintptr {
+	if aw.config == nil || aw.config.installedConcurrencyLimiter == nil {
+		return 0
+	}
+
+	return uintptr(unsafe.Pointer(aw.config.installedConcurrencyLimiter))
+}
+
 func (aw *adapterWrap) ConcurrencyLimit() int {
 	if aw.config == nil || aw.config.installedConcurrencyLimiter == nil {
 		return 0

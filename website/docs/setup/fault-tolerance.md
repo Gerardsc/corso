@@ -18,6 +18,39 @@ for example) and will respect Graph API’s directives such as the
 `retry-after` header to backoff when needed. This allows backups to
 succeed in the face of transient or temporary failures.
 
+## Staying within Exchange Online's limits
+
+Microsoft applies throttling limits to protect the service for everyone.
+For Exchange Online (mail, calendar, contacts) the limits are counted
+[per app, per mailbox](https://learn.microsoft.com/en-us/graph/throttling-limits#outlook-service-limits):
+at most 4 requests in flight at the same time, and at most 10,000
+requests in 10 minutes. A request above the concurrency limit is rejected
+with `429 Too Many Requests` and the message "Application is over its
+MailboxConcurrency limit". A rejected request still counts against the
+app's limits and has to wait the `Retry-After` time before it is sent
+again, so going over the limit makes a backup slower, not faster.
+
+Corso therefore keeps itself under the limit rather than relying on retries:
+
+- All Graph requests one backup sends to a mailbox, whether they fetch items,
+  attachments or pages of a listing, pass through **one shared limit** of 4
+  concurrent requests (lower if `--fetch-parallelism` asks for less).
+  Earlier versions gave item fetches and attachment fetches a limit of
+  4 each, so a mail backup could have 8 requests in flight against one
+  mailbox, and Exchange rejected a large share of them.
+- When Graph answers `429` with a `Retry-After` header, **every request
+  to that mailbox pauses** for that time, not only the one that was
+  rejected, as the [throttling guidance](https://learn.microsoft.com/en-us/graph/throttling)
+  asks.
+- If an item is still throttled after the HTTP-level retries, Corso
+  waits progressively longer (15 seconds up to 5 minutes) and tries
+  that item again, instead of giving up on it. A single throttled item
+  would otherwise mark the whole mailbox backup as incomplete and it
+  would be discarded.
+
+Because the limits are per mailbox, backing up several mailboxes at the
+same time does not make any one mailbox busier.
+
 ## Restarting from permanent API failures
 
 The Graph API can, for internal reasons, exhibit extended periods of

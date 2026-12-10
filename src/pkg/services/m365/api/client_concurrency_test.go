@@ -261,3 +261,45 @@ func fakeCreds(t *testing.T) account.M365Config {
 
 	return creds
 }
+
+// TestNewClient_ServicesShareOneThrottle pins the fix for 429
+// MailboxConcurrency: Exchange allows 4 concurrent requests per app per
+// mailbox, so the services one api.Client uses against a mailbox - Stable for
+// items, LargeItem for attachments, and the paged services Client.Service()
+// builds - must draw from one semaphore, not one each.  Two separate clients
+// still do not share.
+func (suite *ClientConcurrencyUnitSuite) TestNewClient_ServicesShareOneThrottle() {
+	t := suite.T()
+
+	creds := fakeCreds(t)
+
+	cli, err := NewClient(creds, control.DefaultOptions(), count.New())
+	require.NoError(t, err, clues.ToCore(err))
+
+	paged, err := cli.Service(count.New())
+	require.NoError(t, err, clues.ToCore(err))
+
+	stable := throttleIdentityOf(t, cli.Stable)
+
+	assert.Equal(t, stable, throttleIdentityOf(t, cli.LargeItem), "LargeItem shares Stable's throttle")
+	assert.Equal(t, stable, throttleIdentityOf(t, paged), "Service() shares Stable's throttle")
+	assert.Equal(t, 4, concurrencyLimitOf(t, paged), "Service() keeps the client's capacity")
+
+	other, err := NewClient(creds, control.DefaultOptions(), count.New())
+	require.NoError(t, err, clues.ToCore(err))
+
+	assert.NotEqual(t, stable, throttleIdentityOf(t, other.Stable), "another client has its own throttle")
+}
+
+type throttleIdentityReporter interface {
+	ThrottleIdentity() uintptr
+}
+
+func throttleIdentityOf(t *testing.T, svc graph.Servicer) uintptr {
+	t.Helper()
+
+	reporter, ok := svc.Adapter().(throttleIdentityReporter)
+	require.True(t, ok, "graph adapter reports its throttle identity")
+
+	return reporter.ThrottleIdentity()
+}
