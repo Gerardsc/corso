@@ -65,6 +65,10 @@ spec:
               resources:
                 requests: {cpu: 10m, memory: 32Mi}
                 limits: {memory: 64Mi}
+              env:
+                # Niet $HOSTNAME gebruiken: met spec.hostname is dat niet de podnaam.
+                - name: POD_NAME
+                  valueFrom: {fieldRef: {fieldPath: metadata.name}}
               command:
                 - python3
                 - -u
@@ -76,7 +80,7 @@ spec:
                   t = open(sa + "/token").read()
                   ctx = ssl.create_default_context(cafile=sa + "/ca.crt")
                   u = f"https://kubernetes.default.svc/api/v1/namespaces/{ns}/pods?labelSelector=app%3Dcorso-run"
-                  ik = os.environ["HOSTNAME"]; start = time.time()
+                  ik = os.environ["POD_NAME"]; start = time.time()
                   while True:
                       req = urllib.request.Request(u, headers={"Authorization": "Bearer " + t})
                       ps = json.load(urllib.request.urlopen(req, context=ctx))["items"]
