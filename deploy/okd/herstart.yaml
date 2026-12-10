@@ -1,0 +1,152 @@
+# Corso-herstarter: start een mislukte backup-run automatisch opnieuw.
+#
+# Elke 30 minuten kijkt deze CronJob naar de runs van CronJob $CRONJOB (standaard corso-vrienden):
+#   - loopt er een run          -> niets doen
+#   - laatste run gelukt        -> niets doen
+#   - laatste run mislukt       -> na AFKOEL_MIN minuten (Microsoft-throttling laten zakken) een nieuwe run
+#                                  starten uit dezelfde jobTemplate, net als `kubectl create job --from=cronjob/...`
+#   - MAX_POGINGEN herstarts op rij mislukt -> stoppen tot de volgende geplande run of een mens ingrijpt
+# Corso/kopia is incrementeel: een nieuwe run gaat verder met wat nog ontbreekt.
+# Combineer met de wachtbeurt (wachtbeurt.yaml), zodat een herstart nooit gelijk met een andere run loopt.
+#
+# Toepassen:  kubectl -n <namespace> apply -f herstart.yaml
+# Weghalen:   kubectl -n <namespace> delete -f herstart.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: corso-herstart
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: corso-herstart
+rules:
+  - apiGroups: ["batch"]
+    resources: ["cronjobs"]
+    verbs: ["get"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["list", "create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: corso-herstart
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: corso-herstart
+subjects:
+  - kind: ServiceAccount
+    name: corso-herstart
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: corso-herstart
+spec:
+  schedule: "*/30 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          serviceAccountName: corso-herstart
+          restartPolicy: Never
+          containers:
+            - name: herstart
+              image: docker.io/library/python:3.12-alpine
+              resources:
+                requests: {cpu: 10m, memory: 32Mi}
+                limits: {memory: 64Mi}
+              env:
+                - {name: CRONJOB, value: corso-vrienden}
+                - {name: MAX_POGINGEN, value: "4"}
+                - {name: AFKOEL_MIN, value: "30"}
+              command:
+                - python3
+                - -u
+                - -c
+                - |
+                  import datetime as dt, json, os, ssl, sys, urllib.request
+                  sa = os.environ.get("SA_DIR", "/var/run/secrets/kubernetes.io/serviceaccount")
+                  API = os.environ.get("API", "https://kubernetes.default.svc")
+                  ns = os.environ.get("NAMESPACE") or open(sa + "/namespace").read().strip()
+                  kop = {"Content-Type": "application/json"}
+                  ctx = None
+                  if API.startswith("https://"):
+                      kop["Authorization"] = "Bearer " + open(sa + "/token").read()
+                      ctx = ssl.create_default_context(cafile=sa + "/ca.crt")
+                  CJ = os.environ.get("CRONJOB", "corso-vrienden")
+                  MAX = int(os.environ.get("MAX_POGINGEN", "4"))
+                  AFKOEL = int(os.environ.get("AFKOEL_MIN", "30"))
+                  DROOG = os.environ.get("DROOG") == "1"
+
+                  def api(pad, body=None):
+                      req = urllib.request.Request(API + pad, headers=kop,
+                                                   data=None if body is None else json.dumps(body).encode(),
+                                                   method="GET" if body is None else "POST")
+                      return json.load(urllib.request.urlopen(req, context=ctx))
+
+                  def t(s):
+                      return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+                  def uitkomst(j):
+                      for c in j.get("status", {}).get("conditions", []):
+                          if c["status"] == "True" and c["type"] in ("Complete", "Failed"):
+                              return c["type"], t(c["lastTransitionTime"])
+                      return None, None
+
+                  def herstart(j):
+                      return "corso/herstart" in j["metadata"].get("annotations", {})
+
+                  nu = dt.datetime.now(dt.timezone.utc)
+                  cj = api(f"/apis/batch/v1/namespaces/{ns}/cronjobs/{CJ}")
+                  if cj["spec"].get("suspend"):
+                      print(f"{CJ} staat op suspend: niets doen"); sys.exit(0)
+                  uid = cj["metadata"]["uid"]
+                  jobs = [j for j in api(f"/apis/batch/v1/namespaces/{ns}/jobs")["items"]
+                          if any(o.get("uid") == uid for o in j["metadata"].get("ownerReferences", []))]
+                  jobs.sort(key=lambda j: j["metadata"]["creationTimestamp"])
+                  if not jobs:
+                      print("nog geen runs"); sys.exit(0)
+                  bezig = [j["metadata"]["name"] for j in jobs if uitkomst(j)[0] is None]
+                  if bezig:
+                      print("run bezig:", ", ".join(bezig)); sys.exit(0)
+                  laatste = jobs[-1]
+                  naam_l = laatste["metadata"]["name"]
+                  u, wanneer = uitkomst(laatste)
+                  if u == "Complete":
+                      print(f"laatste run {naam_l} gelukt"); sys.exit(0)
+                  # herstarts op rij sinds de laatste gewone (geplande/handmatige) run of het laatste succes
+                  pogingen = 0
+                  for j in reversed(jobs):
+                      if uitkomst(j)[0] == "Complete" or not herstart(j):
+                          break
+                      pogingen += 1
+                  if pogingen >= MAX:
+                      print(f"laatste run {naam_l} mislukt; al {pogingen} herstarts op rij mislukt (max {MAX}): "
+                            "wacht op de volgende geplande run of handmatig ingrijpen"); sys.exit(0)
+                  rest = AFKOEL * 60 - (nu - wanneer).total_seconds()
+                  if rest > 0:
+                      print(f"laatste run {naam_l} mislukt om {wanneer:%Y-%m-%d %H:%M}Z; afkoelen nog {int(rest // 60) + 1} min")
+                      sys.exit(0)
+                  naam = f"{CJ}-herstart-{nu:%m%d%H%M}"[:63]
+                  tpl = cj["spec"]["jobTemplate"]
+                  job = {"apiVersion": "batch/v1", "kind": "Job",
+                         "metadata": {"name": naam, "namespace": ns,
+                                      "labels": tpl.get("metadata", {}).get("labels", {}),
+                                      "annotations": {"cronjob.kubernetes.io/instantiate": "manual",
+                                                      "corso/herstart": f"{pogingen + 1}/{MAX}",
+                                                      "corso/herstart-na": naam_l},
+                                      "ownerReferences": [{"apiVersion": "batch/v1", "kind": "CronJob", "name": CJ,
+                                                           "uid": uid, "controller": True}]},
+                         "spec": tpl["spec"]}
+                  if DROOG:
+                      print(f"DROOG: zou {naam} starten (herstart {pogingen + 1}/{MAX} na {naam_l})"); sys.exit(0)
+                  api(f"/apis/batch/v1/namespaces/{ns}/jobs", job)
+                  print(f"laatste run {naam_l} mislukt; herstart {pogingen + 1}/{MAX} gestart: {naam}")
