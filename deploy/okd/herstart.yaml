@@ -5,7 +5,8 @@
 #   - laatste run gelukt        -> niets doen
 #   - laatste run mislukt       -> na AFKOEL_MIN minuten (Microsoft-throttling laten zakken) een nieuwe run
 #                                  starten uit dezelfde jobTemplate, net als `kubectl create job --from=cronjob/...`
-#   - MAX_POGINGEN herstarts op rij mislukt -> stoppen tot de volgende geplande run of een mens ingrijpt
+#   - MAX_POGINGEN herstarts op rij mislukt -> NIET opgeven: elke TRAAG_UUR uur opnieuw, met "AANDACHT" in het
+#                                  log (de oorzaak moet dan onderzocht worden; een herstart lost die niet op)
 # Corso/kopia is incrementeel: een nieuwe run gaat verder met wat nog ontbreekt.
 # Combineer met de wachtbeurt (wachtbeurt.yaml), zodat een herstart nooit gelijk met een andere run loopt.
 #
@@ -67,6 +68,7 @@ spec:
                 - {name: CRONJOB, value: corso-vrienden}
                 - {name: MAX_POGINGEN, value: "4"}
                 - {name: AFKOEL_MIN, value: "30"}
+                - {name: TRAAG_UUR, value: "6"}
               command:
                 - python3
                 - -u
@@ -84,6 +86,7 @@ spec:
                   CJ = os.environ.get("CRONJOB", "corso-vrienden")
                   MAX = int(os.environ.get("MAX_POGINGEN", "4"))
                   AFKOEL = int(os.environ.get("AFKOEL_MIN", "30"))
+                  TRAAG = int(os.environ.get("TRAAG_UUR", "6"))
                   DROOG = os.environ.get("DROOG") == "1"
 
                   def api(pad, body=None):
@@ -128,12 +131,14 @@ spec:
                       if uitkomst(j)[0] == "Complete" or not herstart(j):
                           break
                       pogingen += 1
-                  if pogingen >= MAX:
-                      print(f"laatste run {naam_l} mislukt; al {pogingen} herstarts op rij mislukt (max {MAX}): "
-                            "wacht op de volgende geplande run of handmatig ingrijpen"); sys.exit(0)
-                  rest = AFKOEL * 60 - (nu - wanneer).total_seconds()
+                  # Nooit opgeven: na MAX mislukte herstarts op rij alleen langzamer (elke TRAAG_UUR uur) en alarm.
+                  traag = pogingen >= MAX
+                  if traag:
+                      print(f"AANDACHT: {pogingen} herstarts op rij mislukt; de oorzaak moet onderzocht worden. "
+                            f"Ik blijf het elke {TRAAG} uur proberen.")
+                  rest = (TRAAG * 3600 if traag else AFKOEL * 60) - (nu - wanneer).total_seconds()
                   if rest > 0:
-                      print(f"laatste run {naam_l} mislukt om {wanneer:%Y-%m-%d %H:%M}Z; afkoelen nog {int(rest // 60) + 1} min")
+                      print(f"laatste run {naam_l} mislukt om {wanneer:%Y-%m-%d %H:%M}Z; volgende poging over {int(rest // 60) + 1} min")
                       sys.exit(0)
                   naam = f"{CJ}-herstart-{nu:%m%d%H%M}"[:63]
                   tpl = cj["spec"]["jobTemplate"]
@@ -141,12 +146,12 @@ spec:
                          "metadata": {"name": naam, "namespace": ns,
                                       "labels": tpl.get("metadata", {}).get("labels", {}),
                                       "annotations": {"cronjob.kubernetes.io/instantiate": "manual",
-                                                      "corso/herstart": f"{pogingen + 1}/{MAX}",
+                                                      "corso/herstart": str(pogingen + 1),
                                                       "corso/herstart-na": naam_l},
                                       "ownerReferences": [{"apiVersion": "batch/v1", "kind": "CronJob", "name": CJ,
                                                            "uid": uid, "controller": True}]},
                          "spec": tpl["spec"]}
                   if DROOG:
-                      print(f"DROOG: zou {naam} starten (herstart {pogingen + 1}/{MAX} na {naam_l})"); sys.exit(0)
+                      print(f"DROOG: zou {naam} starten (herstart {pogingen + 1} na {naam_l})"); sys.exit(0)
                   api(f"/apis/batch/v1/namespaces/{ns}/jobs", job)
-                  print(f"laatste run {naam_l} mislukt; herstart {pogingen + 1}/{MAX} gestart: {naam}")
+                  print(f"laatste run {naam_l} mislukt; herstart {pogingen + 1} gestart: {naam}")
