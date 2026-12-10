@@ -176,7 +176,8 @@ func createGroupsCmd(cmd *cobra.Command, args []string) error {
 		r,
 		"Group",
 		selectorSet,
-		ins)
+		ins,
+		1)
 }
 
 // ------------------------------------------------------------------------------------------------

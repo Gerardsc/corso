@@ -199,7 +199,8 @@ func createSharePointCmd(cmd *cobra.Command, args []string) error {
 		r,
 		"SharePoint",
 		selectorSet,
-		ins)
+		ins,
+		1)
 }
 
 func validateSharePointBackupCreateFlags(sites, weburls, cats []string) error {

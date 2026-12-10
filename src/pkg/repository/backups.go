@@ -48,6 +48,11 @@ type Backuper interface {
 		self selectors.Selector,
 		ins idname.Cacher,
 	) (operations.BackupOperation, error)
+	NewBackupWithOwnProvider(
+		ctx context.Context,
+		self selectors.Selector,
+		ins idname.Cacher,
+	) (operations.BackupOperation, error)
 	DeleteBackups(
 		ctx context.Context,
 		failOnMissing bool,
@@ -94,6 +99,27 @@ func (r repository) NewBackupWithLookup(
 		sel,
 		sel, // the selector acts as an IDNamer for its discrete resource owner.
 		r.counter)
+}
+
+// NewBackupWithOwnProvider is NewBackupWithLookup for a backup that runs at
+// the same time as other backups on this repository.  The operation gets a
+// data provider of its own instead of the repository's shared one - for M365
+// a new Controller, with its own Graph clients and throttling state, since
+// Exchange Online limits concurrent requests per app per mailbox and a
+// Controller keeps per-run status that must not be shared between two runs -
+// and a counter of its own, whose counts still add up in the repository's.
+// The kopia repository and model store are shared.
+func (r repository) NewBackupWithOwnProvider(
+	ctx context.Context,
+	sel selectors.Selector,
+	ins idname.Cacher,
+) (operations.BackupOperation, error) {
+	// r is a copy: clearing the provider here makes NewBackupWithLookup
+	// connect a new one for this operation only.
+	r.Provider = nil
+	r.counter = r.counter.Local()
+
+	return r.NewBackupWithLookup(ctx, sel, ins)
 }
 
 // Backup retrieves a backup by id.

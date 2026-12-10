@@ -158,7 +158,8 @@ func createTeamsChatsCmd(cmd *cobra.Command, args []string) error {
 		r,
 		"Chats",
 		selectorSet,
-		ins)
+		ins,
+		1)
 }
 
 // ------------------------------------------------------------------------------------------------

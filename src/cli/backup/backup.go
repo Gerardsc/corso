@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/Gerardsc/corso/src/cli/flags"
 	. "github.com/Gerardsc/corso/src/cli/print"
@@ -12,6 +13,7 @@ import (
 	"github.com/Gerardsc/corso/src/internal/common/idname"
 	"github.com/Gerardsc/corso/src/internal/data"
 	"github.com/Gerardsc/corso/src/internal/observe"
+	"github.com/Gerardsc/corso/src/internal/operations"
 	"github.com/Gerardsc/corso/src/pkg/backup"
 	"github.com/Gerardsc/corso/src/pkg/backup/details"
 	"github.com/Gerardsc/corso/src/pkg/control"
@@ -175,72 +177,32 @@ func genericCreateCommand(
 	serviceName string,
 	selectorSet []selectors.Selector,
 	ins idname.Cacher,
+	parallel int,
 ) error {
+	results := runBackups(
+		ctx,
+		serviceName,
+		selectorSet,
+		ins,
+		parallel,
+		runnerFrom(r.NewBackupWithLookup),
+		runnerFrom(r.NewBackupWithOwnProvider),
+		func(ictx context.Context, bid string) { printBackupStats(ictx, r, bid) })
+
 	var (
 		bIDs []string
 		errs = []error{}
 	)
 
-	for _, discSel := range selectorSet {
-		discSel.Configure(defaultSelectorConfig)
-
-		var (
-			owner = discSel.DiscreteOwner
-			ictx  = clues.Add(ctx, "resource_owner_selected", owner)
-		)
-
-		logger.Ctx(ictx).Infof("setting up backup")
-
-		bo, err := r.NewBackupWithLookup(ictx, discSel, ins)
-		if err != nil {
-			cerr := clues.WrapWC(ictx, err, owner)
-			errs = append(errs, cerr)
-
-			Errf(
-				ictx,
-				"%s\nCause: %s",
-				"Unable to initiate backup",
-				err.Error())
-
-			continue
-		}
-
-		ictx = clues.Add(
-			ictx,
-			"resource_owner_id", bo.ResourceOwner.ID(),
-			"resource_owner_name", clues.Hide(bo.ResourceOwner.Name()))
-
-		logger.Ctx(ictx).Infof("running backup")
-
-		err = bo.Run(ictx)
-		if err != nil {
-			if errors.Is(err, core.ErrServiceNotEnabled) {
-				logger.Ctx(ictx).Infow("service not enabled",
-					"resource_owner_id", bo.ResourceOwner.ID(),
-					"service", serviceName)
-
-				continue
-			}
-
-			cerr := clues.Wrap(err, owner)
-			errs = append(errs, cerr)
-
-			Errf(
-				ictx,
-				"%s\nCause: %s",
-				"Unable to complete backup",
-				err.Error())
-
-			continue
-		}
-
-		bIDs = append(bIDs, string(bo.Results.BackupID))
-
-		if !DisplayJSONFormat() {
-			Infof(ictx, "Backup complete %s %s", observe.Bullet, color.BlueOutput(bo.Results.BackupID))
-			printBackupStats(ictx, r, string(bo.Results.BackupID))
-		} else {
-			Infof(ictx, "Backup complete - ID: %v\n", bo.Results.BackupID)
+	// Results are reported in selector order, whatever order the backups
+	// finished in, so the output does not depend on scheduling.
+	for _, res := range results {
+		switch {
+		case res.skipped:
+		case res.err != nil:
+			errs = append(errs, res.err)
+		default:
+			bIDs = append(bIDs, res.backupID)
 		}
 	}
 
@@ -266,6 +228,180 @@ func genericCreateCommand(
 	}
 
 	return nil
+}
+
+// backupResult is the outcome of one resource owner's backup.
+type backupResult struct {
+	backupID string
+	err      error
+	// skipped is set when the service is not enabled for the owner: not a
+	// failure, and no backup.
+	skipped bool
+}
+
+// runBackups backs up every selector in selectorSet and returns one result
+// per selector, in the same order.
+//
+// With parallel <= 1 the owners are processed one after the other on the
+// repository's own data provider, exactly as before.  With parallel > 1, up
+// to that many owners are processed at the same time, each with a data
+// provider (and so Graph clients and throttling state) of its own: Exchange
+// Online limits concurrent requests per app per mailbox, so each mailbox in
+// flight gets its own allowance, and the per-run state a provider keeps is
+// never shared between two runs.  The kopia repository is shared; it supports
+// concurrent write sessions, and the owners' snapshots never overlap.
+func runBackups(
+	ctx context.Context,
+	serviceName string,
+	selectorSet []selectors.Selector,
+	ins idname.Cacher,
+	parallel int,
+	newSequential, newParallel newBackupFunc,
+	printStats func(ctx context.Context, backupID string),
+) []backupResult {
+	results := make([]backupResult, len(selectorSet))
+
+	if parallel <= 1 {
+		for i, sel := range selectorSet {
+			results[i] = runOneBackup(ctx, serviceName, sel, ins, newSequential, printStats)
+		}
+
+		return results
+	}
+
+	var (
+		wg  sync.WaitGroup
+		sem = make(chan struct{}, parallel)
+	)
+
+	for i, sel := range selectorSet {
+		sem <- struct{}{}
+
+		wg.Add(1)
+
+		go func(i int, sel selectors.Selector) {
+			defer wg.Done()
+			defer func() { <-sem }()
+
+			defer func() {
+				if rec := recover(); rec != nil {
+					results[i] = backupResult{
+						err: clues.New(fmt.Sprintf("%s: backup panicked: %v", sel.DiscreteOwner, rec)),
+					}
+				}
+			}()
+
+			results[i] = runOneBackup(ctx, serviceName, sel, ins, newParallel, printStats)
+		}(i, sel)
+	}
+
+	wg.Wait()
+
+	return results
+}
+
+// backupRunner is the part of an operations.BackupOperation that
+// runOneBackup uses; an interface so the scheduling can be tested without
+// Microsoft 365.
+type backupRunner interface {
+	Run(ctx context.Context) error
+	OwnerID() string
+	OwnerName() string
+	BackupID() string
+}
+
+type opRunner struct {
+	op operations.BackupOperation
+}
+
+func (o *opRunner) Run(ctx context.Context) error { return o.op.Run(ctx) }
+func (o *opRunner) OwnerID() string               { return o.op.ResourceOwner.ID() }
+func (o *opRunner) OwnerName() string             { return o.op.ResourceOwner.Name() }
+func (o *opRunner) BackupID() string              { return string(o.op.Results.BackupID) }
+
+type newBackupFunc func(
+	ctx context.Context,
+	sel selectors.Selector,
+	ins idname.Cacher,
+) (backupRunner, error)
+
+// runnerFrom adapts a repository constructor to a newBackupFunc.
+func runnerFrom(
+	f func(context.Context, selectors.Selector, idname.Cacher) (operations.BackupOperation, error),
+) newBackupFunc {
+	return func(ctx context.Context, sel selectors.Selector, ins idname.Cacher) (backupRunner, error) {
+		op, err := f(ctx, sel, ins)
+		if err != nil {
+			return nil, err
+		}
+
+		return &opRunner{op: op}, nil
+	}
+}
+
+// runOneBackup sets up and runs the backup of one resource owner.
+func runOneBackup(
+	ctx context.Context,
+	serviceName string,
+	discSel selectors.Selector,
+	ins idname.Cacher,
+	newBackup newBackupFunc,
+	printStats func(ctx context.Context, backupID string),
+) backupResult {
+	discSel.Configure(defaultSelectorConfig)
+
+	var (
+		owner = discSel.DiscreteOwner
+		ictx  = clues.Add(ctx, "resource_owner_selected", owner)
+	)
+
+	logger.Ctx(ictx).Infof("setting up backup")
+
+	bo, err := newBackup(ictx, discSel, ins)
+	if err != nil {
+		Errf(
+			ictx,
+			"%s\nCause: %s",
+			"Unable to initiate backup",
+			err.Error())
+
+		return backupResult{err: clues.WrapWC(ictx, err, owner)}
+	}
+
+	ictx = clues.Add(
+		ictx,
+		"resource_owner_id", bo.OwnerID(),
+		"resource_owner_name", clues.Hide(bo.OwnerName()))
+
+	logger.Ctx(ictx).Infof("running backup")
+
+	err = bo.Run(ictx)
+	if err != nil {
+		if errors.Is(err, core.ErrServiceNotEnabled) {
+			logger.Ctx(ictx).Infow("service not enabled",
+				"resource_owner_id", bo.OwnerID(),
+				"service", serviceName)
+
+			return backupResult{skipped: true}
+		}
+
+		Errf(
+			ictx,
+			"%s\nCause: %s",
+			"Unable to complete backup",
+			err.Error())
+
+		return backupResult{err: clues.Wrap(err, owner)}
+	}
+
+	if !DisplayJSONFormat() {
+		Infof(ictx, "Backup complete %s %s", observe.Bullet, color.BlueOutput(bo.BackupID()))
+		printStats(ictx, bo.BackupID())
+	} else {
+		Infof(ictx, "Backup complete - ID: %v\n", bo.BackupID())
+	}
+
+	return backupResult{backupID: bo.BackupID()}
 }
 
 // genericDeleteCommand is a helper function that all services can use
@@ -425,6 +561,7 @@ func printBackupStats(ctx context.Context, r repository.Repositoryer, bid string
 	b, err := r.Backup(ctx, bid)
 	if err != nil {
 		logger.CtxErr(ctx, err).Error("finding backup immediately after backup operation completion")
+		return
 	}
 
 	b.ToPrintable().Stats.PrintProperties(ctx)

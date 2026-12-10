@@ -49,7 +49,15 @@ Corso therefore keeps itself under the limit rather than relying on retries:
   would be discarded.
 
 Because the limits are per mailbox, backing up several mailboxes at the
-same time does not make any one mailbox busier.
+same time does not make any one mailbox busier. `corso backup create
+exchange --parallel-mailboxes N` (1 to 8, default 1) backs up up to N
+mailboxes at once. Each mailbox in flight gets its own Graph clients and
+so its own allowance of 4 concurrent requests; the repository is shared.
+Each mailbox in flight needs its own memory: in one measurement a single
+large mailbox (about 70,000 items) peaked at about 1.1 GiB, so size the
+memory available to Corso accordingly. Results and errors are reported per
+mailbox, in the order the mailboxes were given, and one mailbox failing
+does not stop the others.
 
 ## Restarting from permanent API failures
 

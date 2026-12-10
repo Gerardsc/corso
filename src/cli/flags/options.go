@@ -17,6 +17,7 @@ const (
 	FailFastFN                    = "fail-fast"
 	FailedItemsFN                 = "failed-items"
 	FetchParallelismFN            = "fetch-parallelism"
+	ParallelMailboxesFN           = "parallel-mailboxes"
 	NoPermissionsFN               = "no-permissions"
 	RecoveredErrorsFN             = "recovered-errors"
 	RunModeFN                     = "run-mode"
@@ -36,6 +37,7 @@ var (
 	FailFastFV                    bool
 	FailedItemsFV                 string
 	FetchParallelismFV            int
+	ParallelMailboxesFV           int
 	ListAlertsFV                  string
 	ListSkippedItemsFV            string
 	ListRecoveredErrorsFV         string
@@ -84,6 +86,25 @@ func AddDeltaPageSizeFlag(cmd *cobra.Command) {
 		500,
 		"Control quantity of items returned in paged queries. Valid range is [1-500]. Default: 500")
 	cobra.CheckErr(fs.MarkHidden(DeltaPageSizeFN))
+}
+
+// MaxParallelMailboxes bounds --parallel-mailboxes.  Exchange throttles per
+// mailbox, so more mailboxes at once do not make any one mailbox busier; the
+// bound is about memory and the app-wide Graph limits, not about Exchange.
+const MaxParallelMailboxes = 8
+
+// AddParallelMailboxesFlag adds --parallel-mailboxes: how many mailboxes an
+// Exchange backup processes at the same time.  Default 1, one after the other.
+func AddParallelMailboxesFlag(cmd *cobra.Command) {
+	fs := cmd.Flags()
+	fs.IntVar(
+		&ParallelMailboxesFV,
+		ParallelMailboxesFN,
+		1,
+		"Number of mailboxes to back up at the same time. Exchange Online limits "+
+			"concurrent requests per mailbox, so this speeds up backups of several "+
+			"mailboxes without increasing the load on any one of them. Each mailbox "+
+			"in flight uses its own memory. Valid range is [1-8]. Default: 1")
 }
 
 // AddFetchParallelismFlag adds a hidden flag that allows callers to reduce call

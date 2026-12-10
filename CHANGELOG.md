@@ -115,6 +115,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `printBackupStats` dereferenced a nil backup when reading it back right after a
+  successful backup failed; it now logs the error and returns.
+
 - **Data races, each proven by a test that goes red under `go test -race` when
   its fix is reverted** (chunk 0.12). `pkg/services/m365/api/graph`,
   `internal/kopia`, `internal/m365/collection/groups`,
@@ -194,6 +197,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   error message itself, still reddens.
 
 ### Added
+
+- **`corso backup create exchange --parallel-mailboxes N`** (1-8, default 1: one
+  after the other, as before). Exchange Online throttles per app, per mailbox, so
+  backing up several mailboxes at once multiplies throughput without making any
+  one mailbox busier. Each mailbox in flight gets its own M365 controller - its own
+  Graph clients, throttle and per-run status - via the new
+  `repository.Backuper.NewBackupWithOwnProvider`, and a counter of its own whose
+  counts still add up in the repository's; the kopia repository and model store
+  are shared. Results are reported in selector order; a mailbox that fails to start,
+  fails, has no Exchange or panics does not affect the others. Out-of-range values
+  are refused, not adjusted. Tests: `cli/backup/run_backups_test.go` (bounded
+  concurrency, every owner once, order, failure isolation, under `-race`) and
+  `internal/kopia/concurrent_backups_test.go` (six owners backed up concurrently to
+  one local repository through one Wrapper and ModelStore: each gets its own
+  complete snapshot and every backup model is stored; no races under `-race`).
 
 - `graph.ConcurrencyLimit(capacity int)`, a `graph.Option` setting one client's
   in-flight request capacity. `api.NewClient` prepends it from its caller's

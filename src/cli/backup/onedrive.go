@@ -165,7 +165,8 @@ func createOneDriveCmd(cmd *cobra.Command, args []string) error {
 		r,
 		"OneDrive",
 		selectorSet,
-		ins)
+		ins,
+		1)
 }
 
 func validateOneDriveBackupCreateFlags(users []string) error {

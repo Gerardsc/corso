@@ -1,6 +1,7 @@
 package backup
 
 import (
+	"fmt"
 	"github.com/Gerardsc/corso/src/cli/flags"
 	. "github.com/Gerardsc/corso/src/cli/print"
 	"github.com/Gerardsc/corso/src/cli/utils"
@@ -74,6 +75,7 @@ func addExchangeCommands(cmd *cobra.Command) *cobra.Command {
 		flags.AddMailBoxFlag(c)
 		flags.AddDataFlag(c, []string{dataEmail, dataContacts, dataEvents}, false)
 		flags.AddFetchParallelismFlag(c)
+		flags.AddParallelMailboxesFlag(c)
 		flags.AddDisableDeltaFlag(c)
 		flags.AddEnableImmutableIDFlag(c)
 		flags.AddDeltaPageSizeFlag(c)
@@ -142,6 +144,10 @@ func createExchangeCmd(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
+	if err := validateParallelMailboxes(flags.ParallelMailboxesFV); err != nil {
+		return err
+	}
+
 	r, acct, err := utils.AccountConnectAndWriteRepoConfig(
 		ctx,
 		cmd,
@@ -175,7 +181,8 @@ func createExchangeCmd(cmd *cobra.Command, args []string) error {
 		r,
 		"Exchange",
 		selectorSet,
-		ins)
+		ins,
+		flags.ParallelMailboxesFV)
 }
 
 func exchangeBackupCreateSelectors(userIDs, cats []string) *selectors.ExchangeBackup {
@@ -211,6 +218,19 @@ func validateExchangeBackupCreateFlags(userIDs, cats []string) error {
 			return clues.New(
 				d + " is an unrecognized data type; must be one of " + dataContacts + ", " + dataEmail + ", or " + dataEvents)
 		}
+	}
+
+	return nil
+}
+
+// validateParallelMailboxes checks --parallel-mailboxes.  An out-of-range value
+// is refused rather than silently adjusted, so a typo cannot quietly turn a
+// parallel run into a sequential one or the other way round.
+func validateParallelMailboxes(n int) error {
+	if n < 1 || n > flags.MaxParallelMailboxes {
+		return clues.New(fmt.Sprintf(
+			"--%s must be between 1 and %d, got %d",
+			flags.ParallelMailboxesFN, flags.MaxParallelMailboxes, n))
 	}
 
 	return nil
