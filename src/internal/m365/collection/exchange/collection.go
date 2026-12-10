@@ -25,6 +25,7 @@ import (
 	"github.com/Gerardsc/corso/src/pkg/path"
 	"github.com/Gerardsc/corso/src/pkg/services/m365/api/graph"
 	"github.com/alcionai/clues"
+	"github.com/microsoft/kiota-abstractions-go/serialization"
 	"golang.org/x/exp/maps"
 )
 
@@ -65,6 +66,60 @@ func updateStatus(
 	statusUpdater(status)
 }
 
+// throttleRetryWaits are the pauses before each extra attempt to fetch an
+// item that Graph rejected with 429 (for example "Application is over its
+// MailboxConcurrency limit"). The HTTP middleware already retries a few
+// times within seconds; that is not enough when a mailbox stays busy, and a
+// single failed item marks the whole backup as failed
+// (LabelForceNoBackupCreation). Waiting longer per item lets large mailboxes
+// complete. The goroutine keeps its semaphore slot while it waits, which
+// also lowers the pressure on the mailbox. Worst case: ~13 minutes per item.
+var throttleRetryWaits = []time.Duration{
+	15 * time.Second,
+	30 * time.Second,
+	1 * time.Minute,
+	2 * time.Minute,
+	4 * time.Minute,
+	5 * time.Minute,
+}
+
+func getItemWithThrottleRetry(
+	ctx context.Context,
+	getter itemGetterSerializer,
+	userID string,
+	itemID string,
+) (serialization.Parsable, *details.ExchangeInfo, error) {
+	for attempt := 0; ; attempt++ {
+		item, info, err := getter.GetItem(
+			ctx,
+			userID,
+			itemID,
+			fault.New(true)) // temporary way to force a failFast error
+		if err == nil ||
+			!errors.Is(err, core.ErrApplicationThrottled) ||
+			attempt >= len(throttleRetryWaits) {
+			return item, info, err
+		}
+
+		wait := throttleRetryWaits[attempt]
+
+		logger.CtxErr(ctx, err).Infow(
+			"item fetch throttled, waiting before retry",
+			"attempt", attempt+1,
+			"max_attempts", len(throttleRetryWaits)+1,
+			"wait", wait.String())
+
+		timer := time.NewTimer(wait)
+
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return nil, nil, clues.StackWC(ctx, ctx.Err())
+		case <-timer.C:
+		}
+	}
+}
+
 func getItemAndInfo(
 	ctx context.Context,
 	getter itemGetterSerializer,
@@ -73,11 +128,7 @@ func getItemAndInfo(
 	useImmutableIDs bool,
 	parentPath string,
 ) ([]byte, *details.ExchangeInfo, error) {
-	item, info, err := getter.GetItem(
-		ctx,
-		userID,
-		itemID,
-		fault.New(true)) // temporary way to force a failFast error
+	item, info, err := getItemWithThrottleRetry(ctx, getter, userID, itemID)
 	if err != nil {
 		return nil, nil, clues.WrapWC(ctx, err, "fetching item").
 			Label(fault.LabelForceNoBackupCreation)

@@ -1308,3 +1308,93 @@ func (suite *CollectionUnitSuite) TestLazyItem() {
 	assert.Equal(t, parentPath, info.Exchange.ParentPath)
 	assert.Equal(t, now, info.Modified())
 }
+
+// throttledThenOK returns ErrApplicationThrottled for the first `fail`
+// GetItem calls and succeeds afterwards.
+type throttledThenOK struct {
+	mockItemGetter
+	fail  int
+	calls int
+	err   error
+}
+
+func (g *throttledThenOK) GetItem(
+	ctx context.Context,
+	user, itemID string,
+	errs *fault.Bus,
+) (serialization.Parsable, *details.ExchangeInfo, error) {
+	g.calls++
+	if g.calls <= g.fail {
+		return nil, nil, g.err
+	}
+
+	return g.mockItemGetter.GetItem(ctx, user, itemID, errs)
+}
+
+func (suite *CollectionUnitSuite) TestGetItemWithThrottleRetry() {
+	old := throttleRetryWaits
+	throttleRetryWaits = []time.Duration{time.Millisecond, time.Millisecond, time.Millisecond}
+
+	defer func() { throttleRetryWaits = old }()
+
+	throttled := clues.Stack(core.ErrApplicationThrottled, assert.AnError)
+
+	table := []struct {
+		name        string
+		fail        int
+		err         error
+		expectErr   error
+		expectCalls int
+	}{
+		{name: "no throttling", fail: 0, err: throttled, expectCalls: 1},
+		{name: "throttled twice, then ok", fail: 2, err: throttled, expectCalls: 3},
+		{name: "throttled on every extra attempt", fail: 99, err: throttled, expectErr: core.ErrApplicationThrottled, expectCalls: 4},
+		{name: "other error is not retried here", fail: 99, err: assert.AnError, expectErr: assert.AnError, expectCalls: 1},
+	}
+	for _, test := range table {
+		suite.Run(test.name, func() {
+			t := suite.T()
+
+			ctx, flush := tester.NewContext(t)
+			defer flush()
+
+			g := &throttledThenOK{fail: test.fail, err: test.err}
+
+			_, _, err := getItemWithThrottleRetry(ctx, g, "user", "item")
+			if test.expectErr == nil {
+				assert.NoError(t, err, clues.ToCore(err))
+			} else {
+				assert.ErrorIs(t, err, test.expectErr)
+			}
+
+			assert.Equal(t, test.expectCalls, g.calls)
+		})
+	}
+}
+
+func (suite *CollectionUnitSuite) TestGetItemWithThrottleRetry_cancelled() {
+	old := throttleRetryWaits
+	throttleRetryWaits = []time.Duration{time.Hour}
+
+	defer func() { throttleRetryWaits = old }()
+
+	t := suite.T()
+
+	ctx, flush := tester.NewContext(t)
+	defer flush()
+
+	ctx, cancel := context.WithCancel(ctx)
+	g := &throttledThenOK{fail: 99, err: clues.Stack(core.ErrApplicationThrottled, assert.AnError)}
+
+	go func() {
+		time.Sleep(50 * time.Millisecond)
+		cancel()
+	}()
+
+	start := time.Now()
+	_, _, err := getItemWithThrottleRetry(ctx, g, "user", "item")
+
+	assert.ErrorIs(t, err, context.Canceled)
+	assert.Less(t, time.Since(start), 10*time.Second, "must stop waiting when the context ends")
+	assert.Equal(t, 1, g.calls)
+}
