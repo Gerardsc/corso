@@ -145,7 +145,7 @@ def verzamel():
             try: backups[k] = json_uit_log(k8s(f"/api/v1/namespaces/{NS}/pods/{pod['metadata']['name']}/log?container=lijst-{k}", ruw=True))
             except Exception as e: s.setdefault("fouten", []).append(f"log lijst-{k}: {e}")
         s["overzicht_van"] = j["status"].get("completionTime"); break
-    if eerste_klaar and s["overzicht_van"] and (dt.datetime.now(dt.timezone.utc) - tijd(s["overzicht_van"])).total_seconds() > 4 * 3600:
+    if eerste_klaar and s["overzicht_van"] and (dt.datetime.now(dt.timezone.utc) - tijd(s["overzicht_van"])).total_seconds() > 13 * 3600:   # overzicht draait 08:45 en 20:45
         p.append(f"overzicht is verouderd (laatst {nl(tijd(s['overzicht_van']))})")
 
     # 2b. wat de recente runs zelf al hebben afgerond (nieuwer dan het overzicht); en per account de stand van de lopende run
