@@ -198,6 +198,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`deploy/okd/status/`: status page for a Corso backup CronJob** (see its README).
+  Shows the running backup with per-account progress, the last successful backup per
+  account and problems. A finished account appears the moment its backup completes:
+  besides the periodic `corso backup list` overview it reads the backup steps' own
+  `completed backup` log lines, incrementally, so a run with several mailboxes in
+  parallel no longer looks stale until the next overview.
 - **`corso backup create exchange --parallel-mailboxes N`** (1-8, default 1: one
   after the other, as before). Exchange Online throttles per app, per mailbox, so
   backing up several mailboxes at once multiplies throughput without making any
