@@ -55,7 +55,7 @@ func NewHTTPWrapper(
 		rt = customTransport{
 			n: pipeline{
 				middlewares: internalMiddleware(cc, counter),
-				transport:   defaultTransport(),
+				transport:   cc.transport(),
 			},
 		}
 		hc = &http.Client{
@@ -117,7 +117,10 @@ func (hw httpWrapper) Request(
 			return nil, clues.Wrap(err, "http wrapper misconfigured: missing required authorization")
 		}
 
-		err := hw.config.requesterAuth.addAuthToHeaders(ctx, url, req.Header)
+		// fetching a token can hit a network outage too: wait it out.
+		err := adapterOutagePolicy(hw.config.maxNetworkOutage).do(ctx, func() error {
+			return hw.config.requesterAuth.addAuthToHeaders(ctx, url, req.Header)
+		})
 		if err != nil {
 			return nil, clues.Wrap(err, "setting request auth headers")
 		}
@@ -252,6 +255,10 @@ func internalMiddleware(
 	}
 
 	mw := []khttp.Middleware{
+		&networkOutageMiddleware{
+			policy:    newOutagePolicy(cc.maxNetworkOutage),
+			reconnect: cc.reconnect,
+		},
 		&RetryMiddleware{
 			MaxRetries: cc.maxRetries,
 			Delay:      cc.minDelay,

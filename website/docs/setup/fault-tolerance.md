@@ -18,6 +18,45 @@ for example) and will respect Graph API’s directives such as the
 `retry-after` header to backoff when needed. This allows backups to
 succeed in the face of transient or temporary failures.
 
+### Network outages
+
+A backup can run for many hours, and somewhere between Corso and
+Microsoft a router may fail over, an internet line may reconnect or a NAT
+gateway may restart. Every request in flight then fails at once with
+errors such as `no route to host`, `network is unreachable`, `connection
+reset by peer` or a failed DNS lookup. Corso no longer gives up on those
+items after a few quick retries:
+
+- **It waits the outage out.** A request that fails because the network
+  is unusable is sent again with a growing pause (2 seconds, doubling up
+  to 1 minute) until it gets an answer. Only when the network has been
+  unusable for longer than **1 hour** does the item fail. Fetching an
+  access token is covered the same way.
+- **It reconnects.** Before every new attempt Corso closes its idle
+  connections, so the request goes out over a fresh TCP/TLS connection
+  instead of one the outage broke.
+- **It notices dead connections.** TCP keepalive probes (after 30 seconds
+  of silence, 3 probes 10 seconds apart) and HTTP/2 pings (after 30
+  seconds of silence, 15 second timeout) close a session whose other end
+  is gone within about a minute, and a response must start within 10
+  minutes. Without this a request on a dead connection waited for the
+  client timeout of an hour.
+- **Downloads resume.** A file download that is cut off continues from
+  the byte where it stopped (HTTP `Range`), also after these errors.
+
+Only idempotent requests (`GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS`) are
+sent again; a `POST` might already have been carried out. Requests that
+wait for the network do not hold one of a mailbox's four request slots.
+The log shows `network unusable, waiting for it to come back` when an
+outage starts and `network usable again, continuing` when it ends.
+
+If the network stays down for longer than an hour, the affected items
+fail and the backup is not used as the base for the next one. The next
+run then fetches everything changed since the last complete backup again,
+including the failed items, while data that was already uploaded is
+reused rather than uploaded a second time. A run that is interrupted
+therefore picks up where it left off.
+
 ## Staying within Exchange Online's limits
 
 Microsoft applies throttling limits to protect the service for everyone.

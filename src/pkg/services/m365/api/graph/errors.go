@@ -2,7 +2,9 @@ package graph
 
 import (
 	"context"
+	stderrors "errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -311,10 +313,30 @@ var transientNetworkErrnos = []syscall.Errno{
 // that is worth retrying, such as "connection reset by peer" or
 // "no route to host".
 func IsErrTransientNetwork(err error) bool {
+	// corso already waited for the network and gave up: retrying again
+	// would only start another wait.
+	if IsErrNetworkOutageExceeded(err) {
+		return false
+	}
+
 	for _, errno := range transientNetworkErrnos {
 		if errors.Is(err, errno) {
 			return true
 		}
+	}
+
+	// During an outage the DNS resolver usually cannot reach its upstream
+	// either. graph's host names always exist, so a failed lookup is the
+	// network, not a missing host.
+	var dnsErr *net.DNSError
+	if stderrors.As(err, &dnsErr) {
+		return true
+	}
+
+	// A connection that could not be set up in time.
+	var opErr *net.OpError
+	if stderrors.As(err, &opErr) && opErr.Op == "dial" && opErr.Timeout() {
+		return true
 	}
 
 	return false

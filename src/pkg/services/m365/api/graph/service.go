@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"sync"
 	"time"
 	"unsafe"
 
@@ -143,6 +144,7 @@ func KiotaHTTPClient(
 		httpClient    = msgraphgocore.GetDefaultClient(&clientOptions, middlewares...)
 	)
 
+	httpClient.Transport = khttp.NewCustomTransportWithParentTransport(cc.transport(), middlewares...)
 	cc.apply(httpClient)
 
 	return httpClient, cc
@@ -211,6 +213,15 @@ type clientConfig struct {
 	// Retry-After fence instead of building ones private to this client.
 	sharedThrottle *SharedThrottle
 
+	// maxNetworkOutage is how long a request keeps waiting for the network
+	// to come back before the item it belongs to fails.
+	maxNetworkOutage time.Duration
+
+	// httpTransport is the transport this client's requests go out over,
+	// see transport().
+	transportOnce sync.Once
+	httpTransport *http.Transport
+
 	appendMiddleware []khttp.Middleware
 }
 
@@ -224,6 +235,7 @@ func populateConfig(opts ...Option) *clientConfig {
 		minDelay:             defaultDelay,
 		timeout:              defaultHTTPClientTimeout,
 		concurrencyLimit:     maxConcurrentRequests,
+		maxNetworkOutage:     defaultMaxNetworkOutage,
 	}
 
 	for _, opt := range opts {
@@ -310,6 +322,18 @@ func MinimumBackoff(min time.Duration) Option {
 	}
 }
 
+// MaxNetworkOutage sets how long requests keep waiting for the network to
+// come back after it became unusable.  Zero disables waiting.
+func MaxNetworkOutage(d time.Duration) Option {
+	return func(c *clientConfig) {
+		if d < 0 {
+			d = 0
+		}
+
+		c.maxNetworkOutage = d
+	}
+}
+
 func appendMiddleware(mw ...khttp.Middleware) Option {
 	return func(c *clientConfig) {
 		if len(mw) > 0 {
@@ -361,6 +385,10 @@ func kiotaMiddlewares(
 
 	mw := []khttp.Middleware{
 		msgraphgocore.NewGraphTelemetryHandler(options),
+		&networkOutageMiddleware{
+			policy:    newOutagePolicy(cc.maxNetworkOutage),
+			reconnect: cc.reconnect,
+		},
 		&RetryMiddleware{
 			MaxRetries: cc.maxRetries,
 			Delay:      cc.minDelay,
@@ -538,13 +566,37 @@ func (aw *adapterWrap) Send(
 			"request_retry_iter", i,
 			"request_start_time", dttm.Now())
 
-		resp, err := aw.RequestAdapter.Send(ictx, requestInfo, constructor, errorMappings)
+		var resp serialization.Parsable
+
+		sendOnce := func() error {
+			var err error
+
+			resp, err = aw.RequestAdapter.Send(ictx, requestInfo, constructor, errorMappings)
+
+			return err
+		}
+
+		var err error
+
+		// Fetching a token happens here, before the request reaches the
+		// middleware, so an outage at that moment has to be waited out here.
+		if requestInfo.Method.String() == http.MethodGet {
+			err = adapterOutagePolicy(aw.config.maxNetworkOutage).do(ictx, sendOnce)
+		} else {
+			err = sendOnce()
+		}
+
 		if err == nil {
 			return resp, nil
 		}
 
 		err = stackWithCoreErr(ictx, err, 1)
 		e = err
+
+		if IsErrNetworkOutageExceeded(err) {
+			// the middleware already waited for the network as long as allowed.
+			break
+		}
 
 		if IsErrTransientNetwork(err) ||
 			connectionEnded.Compare(err.Error()) ||

@@ -114,7 +114,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   site in this fork already did), or `graph.ConcurrencyLimit` directly.
 
 ### Fixed
-- Exchange/OneDrive: short network outages ("no route to host", "network is unreachable", aborted connections) are now retried instead of failing the item.
+- **Network outages no longer cost items.** A request that fails because the
+  network is unusable (`no route to host`, `network is unreachable`, connection
+  reset or aborted, DNS failure, dial timeout) is sent again with a growing pause
+  until the network is back, for up to 1 hour (`graph.MaxNetworkOutage`), before
+  the item fails. Before every new attempt idle connections are closed so it goes
+  out over a fresh connection. TCP keepalive and HTTP/2 pings now detect dead
+  sessions within about a minute, and responses must start within 10 minutes;
+  before, a request on a dead connection waited for the one-hour client timeout.
+  Token fetches are covered too, and file downloads resume after these errors.
+  Only idempotent requests are resent. Seen in production: one outage cost a
+  mailbox 554 items. Tests in `graph/network_outage_test.go`.
 
 - `printBackupStats` dereferenced a nil backup when reading it back right after a
   successful backup failed; it now logs the error and returns.

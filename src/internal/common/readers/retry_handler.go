@@ -30,6 +30,11 @@ const (
 // between callers.
 var retryErrs = []error{
 	syscall.ECONNRESET,
+	syscall.ECONNABORTED,
+	syscall.EHOSTUNREACH,
+	syscall.ENETUNREACH,
+	syscall.ETIMEDOUT,
+	syscall.EPIPE,
 	io.ErrUnexpectedEOF,
 }
 
