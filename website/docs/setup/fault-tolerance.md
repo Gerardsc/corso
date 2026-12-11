@@ -98,6 +98,11 @@ memory available to Corso accordingly. Results and errors are reported per
 mailbox, in the order the mailboxes were given, and one mailbox failing
 does not stop the others.
 
+OneDrive has the same option: `corso backup create onedrive
+--parallel-users N` (1 to 8, default 1). Every user is saved as a backup
+of its own as soon as it is done, so for a large first full backup a user
+that finished is kept even if the run is stopped before the others are.
+
 ## Restarting from permanent API failures
 
 The Graph API can, for internal reasons, exhibit extended periods of

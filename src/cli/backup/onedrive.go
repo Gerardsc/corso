@@ -64,6 +64,7 @@ func addOneDriveCommands(cmd *cobra.Command) *cobra.Command {
 		c.Example = oneDriveServiceCommandCreateExamples
 
 		flags.AddUserFlag(c)
+		flags.AddParallelUsersFlag(c)
 		flags.AddGenericBackupFlags(c)
 		fs.BoolVar(
 			&flags.UseOldDeltaProcessFV,
@@ -132,6 +133,10 @@ func createOneDriveCmd(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
+	if err := validateParallel(flags.ParallelUsersFN, flags.ParallelUsersFV); err != nil {
+		return err
+	}
+
 	r, acct, err := utils.AccountConnectAndWriteRepoConfig(
 		ctx,
 		cmd,
@@ -166,7 +171,7 @@ func createOneDriveCmd(cmd *cobra.Command, args []string) error {
 		"OneDrive",
 		selectorSet,
 		ins,
-		1)
+		flags.ParallelUsersFV)
 }
 
 func validateOneDriveBackupCreateFlags(users []string) error {

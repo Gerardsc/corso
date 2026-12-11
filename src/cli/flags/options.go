@@ -1,6 +1,8 @@
 package flags
 
 import (
+	"strconv"
+
 	"github.com/spf13/cobra"
 )
 
@@ -18,6 +20,7 @@ const (
 	FailedItemsFN                 = "failed-items"
 	FetchParallelismFN            = "fetch-parallelism"
 	ParallelMailboxesFN           = "parallel-mailboxes"
+	ParallelUsersFN               = "parallel-users"
 	NoPermissionsFN               = "no-permissions"
 	RecoveredErrorsFN             = "recovered-errors"
 	RunModeFN                     = "run-mode"
@@ -38,6 +41,7 @@ var (
 	FailedItemsFV                 string
 	FetchParallelismFV            int
 	ParallelMailboxesFV           int
+	ParallelUsersFV               int
 	ListAlertsFV                  string
 	ListSkippedItemsFV            string
 	ListRecoveredErrorsFV         string
@@ -208,4 +212,19 @@ func AddDisableLazyItemReader(cmd *cobra.Command) {
 		false,
 		"Disable lazy item reader.")
 	cobra.CheckErr(fs.MarkHidden(DisableLazyItemReaderFN))
+}
+
+// AddParallelUsersFlag adds --parallel-users: how many users' OneDrives a
+// OneDrive backup processes at the same time.  Default 1, one after the
+// other.  Every user is still saved as a backup of its own, so a user that
+// finishes is kept even if another one fails or the run is stopped.
+func AddParallelUsersFlag(cmd *cobra.Command) {
+	fs := cmd.Flags()
+	fs.IntVar(
+		&ParallelUsersFV,
+		ParallelUsersFN,
+		1,
+		"Number of users whose OneDrive is backed up at the same time. Each "+
+			"user is saved as its own backup as soon as it is done. "+
+			"Between 1 and "+strconv.Itoa(MaxParallelMailboxes)+".")
 }

@@ -12,6 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 
+	"github.com/Gerardsc/corso/src/cli/flags"
 	"github.com/Gerardsc/corso/src/internal/common/idname"
 	"github.com/Gerardsc/corso/src/internal/tester"
 	"github.com/Gerardsc/corso/src/pkg/errs/core"
@@ -219,5 +220,18 @@ func (suite *RunBackupsUnitSuite) TestValidateParallelMailboxes() {
 
 	for _, bad := range []int{0, -1, 9, 100} {
 		assert.Error(t, validateParallelMailboxes(bad), bad)
+	}
+}
+
+func (suite *RunBackupsUnitSuite) TestValidateParallelUsers() {
+	t := suite.T()
+
+	for _, ok := range []int{1, 3, 8} {
+		assert.NoError(t, validateParallel(flags.ParallelUsersFN, ok), ok)
+	}
+
+	for _, bad := range []int{0, 9} {
+		err := validateParallel(flags.ParallelUsersFN, bad)
+		assert.ErrorContains(t, err, "--parallel-users", bad)
 	}
 }

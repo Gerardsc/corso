@@ -227,10 +227,15 @@ func validateExchangeBackupCreateFlags(userIDs, cats []string) error {
 // is refused rather than silently adjusted, so a typo cannot quietly turn a
 // parallel run into a sequential one or the other way round.
 func validateParallelMailboxes(n int) error {
+	return validateParallel(flags.ParallelMailboxesFN, n)
+}
+
+// validateParallel checks a --parallel-* flag the same way.
+func validateParallel(flagName string, n int) error {
 	if n < 1 || n > flags.MaxParallelMailboxes {
 		return clues.New(fmt.Sprintf(
 			"--%s must be between 1 and %d, got %d",
-			flags.ParallelMailboxesFN, flags.MaxParallelMailboxes, n))
+			flagName, flags.MaxParallelMailboxes, n))
 	}
 
 	return nil

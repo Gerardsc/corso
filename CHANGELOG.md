@@ -114,6 +114,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   site in this fork already did), or `graph.ConcurrencyLimit` directly.
 
 ### Fixed
+- **OneDrive: `--parallel-users N`** backs up the OneDrives of N users at the
+  same time (1-8, default 1), like `--parallel-mailboxes` for Exchange. Each user
+  is still saved as its own backup as soon as it is done, so a large first full
+  backup of several users finishes in a fraction of the time and a user that is
+  done is kept even if the run is stopped later.
 - **Network outages no longer cost items.** A request that fails because the
   network is unusable (`no route to host`, `network is unreachable`, connection
   reset or aborted, DNS failure, dial timeout) is sent again with a growing pause
