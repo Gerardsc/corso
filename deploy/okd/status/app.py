@@ -151,7 +151,7 @@ def verzamel():
         p.append(f"overzicht is verouderd (laatst {nl(tijd(s['overzicht_van']))})")
 
     # 2b. wat de recente runs zelf al hebben afgerond (nieuwer dan het overzicht); en per account de stand van de lopende run
-    s["run_accounts"] = None
+    s["run_accounts"] = None; s["actief"] = {}
     for j in runs[:3]:
         pod = pod_van(j)
         if not pod: continue
@@ -159,6 +159,10 @@ def verzamel():
         for k, _ in SOORTEN:
             st = runlog(pod, k)
             backups[k] = backups[k] + list(st["klaar"].values())
+            if bezig_run and j is runs[0]:
+                fase = "af" if st["af"] else ("bezig" if st["gestart"] else "wacht")
+                s["actief"][k] = {"fase": fase, "mislukt": dict(st["mislukt"]),
+                                  "bezig": {w for w in st["gestart"] if w not in st["klaar"] and w not in st["mislukt"]}}
             if bezig_run and s["runs"] and s["runs"][0]["naam"] == j["metadata"]["name"] and s["runs"][0].get("stap") == k:
                 s["run_accounts"] = {"stap": k, "totaal": len(VRIENDEN), "klaar": sorted(st["klaar"]), "mislukt": sorted(st["mislukt"]),
                                      "bezig": sorted(w for w in st["gestart"] if w not in st["klaar"] and w not in st["mislukt"])}
@@ -174,12 +178,18 @@ def verzamel():
             e = {"aantal": len(mijn), "laatste": st.get("endedAt"), "items": st.get("itemsWritten"), "gelezen": st.get("itemsRead"),
                  "bytes": st.get("bytesUploaded"), "fouten": st.get("errorCount"), "status": (mijn[0].get("status") if mijn else None)}
             s["vrienden"][v][k] = e
+            e["nu"] = celstatus(s["actief"].get(k), v)
             if not eerste_klaar: continue
-            if not l: p.append(f"{v}: nog geen geslaagde {k}-backup")
+            if not l:
+                if e["nu"] in ("bezig", "volgt"): s.setdefault("loopt", {}).setdefault(k, []).append(v)
+                else: s.setdefault("nooit", {}).setdefault(k, []).append(v)
             else:
                 uren = (nu - tijd(e["laatste"])).total_seconds() / 3600
                 if uren > MAX_UREN: p.append(f"{v}: laatste {k}-backup is {uren:.0f} uur oud")
                 if e["fouten"]: p.append(f"{v}: {e['fouten']} fouten in de laatste {k}-backup")
+
+    for k, t in SOORTEN:
+        if s.get("nooit", {}).get(k): p.append(f"{t}: nog nooit geslaagd voor {kort(s['nooit'][k])}")
 
     # 3. opslag
     try:
@@ -198,8 +208,22 @@ def verzamel():
         except Exception: continue
         if regel:
             s["inventaris"] = json.loads(regel[-1][len("INVENTARIS-JSON "):]); break
+    try:   # sinds 11-12 bewaart de run de meting ook op de backupschijf, dan overleeft hij een herstart
+        with open("/repo/status/inventaris.json") as f: bewaard = json.load(f)
+        if not s["inventaris"] or bewaard.get("tijd", "") > s["inventaris"].get("tijd", ""): s["inventaris"] = bewaard
+    except Exception: pass
     s["wacht_op_eerste"] = not eerste_klaar
     return s
+
+def kort(l): return ", ".join(x.split("@")[0] + "@" for x in l)
+
+def celstatus(a, v):
+    """Wat de lopende run nu met dit account doet voor deze soort: bezig, volgt, mislukt of None."""
+    if not a: return None
+    if v in a["bezig"]: return "bezig"
+    if v in a["mislukt"]: return "mislukt"
+    if a["fase"] == "wacht": return "volgt"
+    return None
 
 def gb(b): return "-" if b is None else (f"{b/1e12:.2f} TB" if b >= 1e12 else f"{b/1e9:.1f} GB" if b >= 1e8 else f"{b/1e6:.0f} MB").replace(".", ",")
 def getal(n): return f"{n:,}".replace(",", ".")
@@ -225,7 +249,7 @@ td{padding:8px;border-bottom:1px solid #f4f4f4;vertical-align:top}td.n,th.n{text
 
 def inventaris(s):
     i = s.get("inventaris")
-    if not i: return '<div class="c"><h2>Omvang in Microsoft 365</h2><div class="d">Nog niet gemeten; gebeurt aan het begin van elke run.</div></div>'
+    if not i: return '<div class="c"><h2>Omvang in Microsoft 365</h2><div class="d">Nog niet gemeten.</div></div>'
     def fout(f):
         if not f: return ""
         if f.startswith("404"): return "geen mailbox (geen licentie of verwijderd)"
@@ -246,11 +270,13 @@ def pagina(s):
         cel = []
         for k, _ in SOORTEN:
             e = ks[k]; t = tijd(e["laatste"])
-            if not t: kl, tekst = ("grijs" if s["wacht_op_eerste"] else "rood"), "nog geen backup"
+            if not t:
+                kl, tekst = {"bezig": ("geel", "bezig"), "volgt": ("grijs", "volgt in deze run"),
+                             "mislukt": ("rood", "mislukt in deze run")}.get(e.get("nu"), ("grijs" if s["wacht_op_eerste"] else "rood", "nog geen backup"))
             else:
                 uren = (nu - t).total_seconds() / 3600
                 kl = "rood" if uren > MAX_UREN or e["fouten"] else "groen"
-                tekst = nl(t) + (f" &middot; <b>{e['fouten']} fouten</b>" if e["fouten"] else "")
+                tekst = nl(t) + (f" &middot; <b>{e['fouten']} fouten</b>" if e["fouten"] else "") + (" &middot; nu bezig" if e.get("nu") == "bezig" else "")
             cel.append(f'<td class="{kl}">{tekst}</td>')
         rij.append(f"<tr><td>{html.escape(v)}</td>{''.join(cel)}</tr>")
     runs = "".join(f'<tr><td>{nl(tijd(r["start"]))}</td><td>{nl(tijd(r["eind"]))}</td><td class="{ {"gelukt":"groen","mislukt":"rood","bezig":"geel"}.get(r["uitkomst"],"grijs") }">{r["uitkomst"]}'
@@ -258,7 +284,10 @@ def pagina(s):
     o = s["opslag"]
     opslag = (f'<div class="k"><span>{gb(o["totaal"]-o["vrij"])} van {gb(o["totaal"])}</span><span>{gb(o["vrij"])} vrij</span></div>'
               f'<div class="b"><i style="width:{o["procent"]}%"></i></div>') if o else "niet leesbaar"
-    if s["problemen"]: kop = '<div class="m rood">' + "<br>".join(html.escape(x) for x in s["problemen"]) + "</div>"
+    loopt = " &middot; ".join(f"{t}: {html.escape(kort(s['loopt'][k]))}" for k, t in SOORTEN if s.get("loopt", {}).get(k))
+    loopt = f'<div class="m geel" style="margin-top:8px">Eerste backup loopt nu &mdash; {loopt}</div>' if loopt else ""
+    if s["problemen"]: kop = '<div class="m rood">' + "<br>".join(html.escape(x) for x in s["problemen"]) + "</div>" + loopt
+    elif loopt: kop = loopt.replace(' style="margin-top:8px"', "")
     elif s["wacht_op_eerste"]: kop = '<div class="m grijs">Wacht op de eerste run.</div>'
     else: kop = '<div class="m groen">Alles in orde.</div>'
     return f"""<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
