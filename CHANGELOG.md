@@ -114,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   site in this fork already did), or `graph.ConcurrencyLimit` directly.
 
 ### Fixed
+- Exchange/OneDrive: short network outages ("no route to host", "network is unreachable", aborted connections) are now retried instead of failing the item.
 
 - `printBackupStats` dereferenced a nil backup when reading it back right after a
   successful backup failed; it now logs the error and returns.

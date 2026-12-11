@@ -2,7 +2,10 @@ package graph
 
 import (
 	"context"
+	"net"
 	"net/http"
+	"net/url"
+	"os"
 	"strings"
 	"syscall"
 	"testing"
@@ -52,6 +55,48 @@ func (suite *GraphErrorsUnitSuite) TestIsErrConnectionReset() {
 	for _, test := range table {
 		suite.Run(test.name, func() {
 			test.expect(suite.T(), IsErrConnectionReset(test.err))
+		})
+	}
+}
+
+func (suite *GraphErrorsUnitSuite) TestIsErrTransientNetwork() {
+	// how the error looks when it reaches corso: wrapped by net and url.
+	wrapped := func(errno syscall.Errno) error {
+		return &url.Error{
+			Op:  "Get",
+			URL: "https://graph.microsoft.com/v1.0/users/u/messages/m",
+			Err: &net.OpError{
+				Op:  "read",
+				Net: "tcp",
+				Err: os.NewSyscallError("read", errno),
+			},
+		}
+	}
+
+	table := []struct {
+		name   string
+		err    error
+		expect assert.BoolAssertionFunc
+	}{
+		{name: "nil", err: nil, expect: assert.False},
+		{name: "non-matching", err: assert.AnError, expect: assert.False},
+		{name: "connection refused is not transient", err: wrapped(syscall.ECONNREFUSED), expect: assert.False},
+		{name: "connection reset", err: syscall.ECONNRESET, expect: assert.True},
+		{name: "wrapped connection reset", err: wrapped(syscall.ECONNRESET), expect: assert.True},
+		{name: "no route to host", err: wrapped(syscall.EHOSTUNREACH), expect: assert.True},
+		{name: "network unreachable", err: wrapped(syscall.ENETUNREACH), expect: assert.True},
+		{name: "connection aborted", err: wrapped(syscall.ECONNABORTED), expect: assert.True},
+		{name: "timed out", err: wrapped(syscall.ETIMEDOUT), expect: assert.True},
+		{name: "broken pipe", err: wrapped(syscall.EPIPE), expect: assert.True},
+		{
+			name:   "clues-wrapped no route to host",
+			err:    clues.Wrap(wrapped(syscall.EHOSTUNREACH), "fetching item"),
+			expect: assert.True,
+		},
+	}
+	for _, test := range table {
+		suite.Run(test.name, func() {
+			test.expect(suite.T(), IsErrTransientNetwork(test.err))
 		})
 	}
 }

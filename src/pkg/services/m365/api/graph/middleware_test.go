@@ -224,6 +224,22 @@ func (suite *RetryMWIntgSuite) TestRetryMiddleware_Intercept_byStatusCode() {
 			expectErr:        assert.Error,
 		},
 		{
+			// A short network outage between corso and graph: the request got
+			// no answer and must be retried instead of losing the item.
+			name:             "no route to host with nil resp",
+			providedErr:      syscall.EHOSTUNREACH,
+			status:           0,
+			expectRetryCount: defaultMaxRetries,
+			expectErr:        assert.Error,
+		},
+		{
+			name:             "network unreachable with nil resp",
+			providedErr:      syscall.ENETUNREACH,
+			status:           0,
+			expectRetryCount: defaultMaxRetries,
+			expectErr:        assert.Error,
+		},
+		{
 			// Unlikely but check if connection reset error takes precedence
 			name:             "conn reset with 400 resp",
 			providedErr:      syscall.ECONNRESET,

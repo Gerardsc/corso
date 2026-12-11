@@ -294,6 +294,32 @@ func IsErrConnectionReset(err error) bool {
 	return errors.Is(err, syscall.ECONNRESET)
 }
 
+// transientNetworkErrnos are socket errors caused by a short interruption
+// somewhere between corso and graph (a router failover, a dropped route, a
+// restarted NAT gateway). The request never got a usable answer, so trying
+// it again after a short pause is safe and usually succeeds.
+var transientNetworkErrnos = []syscall.Errno{
+	syscall.ECONNRESET,
+	syscall.ECONNABORTED,
+	syscall.EHOSTUNREACH,
+	syscall.ENETUNREACH,
+	syscall.ETIMEDOUT,
+	syscall.EPIPE,
+}
+
+// IsErrTransientNetwork reports whether err is a connection-level failure
+// that is worth retrying, such as "connection reset by peer" or
+// "no route to host".
+func IsErrTransientNetwork(err error) bool {
+	for _, errno := range transientNetworkErrnos {
+		if errors.Is(err, errno) {
+			return true
+		}
+	}
+
+	return false
+}
+
 func IsErrUnauthorizedOrBadToken(err error) bool {
 	return clues.HasLabel(err, LabelStatus(http.StatusUnauthorized)) ||
 		parseODataErr(err).hasErrorCode(err, invalidAuthenticationToken) ||

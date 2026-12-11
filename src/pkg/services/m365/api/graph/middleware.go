@@ -156,7 +156,7 @@ func (mw RetryMiddleware) Intercept(
 	resp, err := pipeline.Next(req, middlewareIndex)
 
 	retriable := IsErrTimeout(err) ||
-		IsErrConnectionReset(err) ||
+		IsErrTransientNetwork(err) ||
 		mw.isRetriableRespCode(ctx, resp)
 
 	if !retriable {
@@ -256,7 +256,7 @@ func (mw RetryMiddleware) retryRequest(
 	}
 
 	nextResp, err := pipeline.Next(req, middlewareIndex)
-	if err != nil && !IsErrTimeout(err) && !IsErrConnectionReset(err) {
+	if err != nil && !IsErrTimeout(err) && !IsErrTransientNetwork(err) {
 		return nextResp, stackReq(ctx, req, nextResp, err)
 	}
 

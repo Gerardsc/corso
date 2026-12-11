@@ -504,6 +504,8 @@ var connectionEnded = filters.In([]string{
 	"connection reset by peer",
 	"client connection force closed",
 	"read: connection timed out",
+	"no route to host",
+	"network is unreachable",
 })
 
 func (aw *adapterWrap) Send(
@@ -544,7 +546,7 @@ func (aw *adapterWrap) Send(
 		err = stackWithCoreErr(ictx, err, 1)
 		e = err
 
-		if IsErrConnectionReset(err) ||
+		if IsErrTransientNetwork(err) ||
 			connectionEnded.Compare(err.Error()) ||
 			errors.Is(err, io.ErrUnexpectedEOF) {
 			logger.Ctx(ictx).Debug("http connection error")
