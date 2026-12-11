@@ -162,7 +162,7 @@ def verzamel():
             if bezig_run and j is runs[0]:
                 fase = "af" if st["af"] else ("bezig" if st["gestart"] else "wacht")
                 s["actief"][k] = {"fase": fase, "mislukt": dict(st["mislukt"]),
-                                  "bezig": {w for w in st["gestart"] if w not in st["klaar"] and w not in st["mislukt"]}}
+                                  "bezig": sorted(w for w in st["gestart"] if w not in st["klaar"] and w not in st["mislukt"])}
             if bezig_run and s["runs"] and s["runs"][0]["naam"] == j["metadata"]["name"] and s["runs"][0].get("stap") == k:
                 s["run_accounts"] = {"stap": k, "totaal": len(VRIENDEN), "klaar": sorted(st["klaar"]), "mislukt": sorted(st["mislukt"]),
                                      "bezig": sorted(w for w in st["gestart"] if w not in st["klaar"] and w not in st["mislukt"])}
