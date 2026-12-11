@@ -83,12 +83,14 @@ def runlog(pod, c):
         ts, _, rest = regel.partition(" ")
         if ts[:2] == "20": st["since"] = ts[:19] + "Z"     # sinceTime rekent in hele seconden; dubbele regels vallen weg via de dicts
         if "running backup" not in rest and "completed backup" not in rest: continue
-        try: j = json.loads(rest[rest.index("{"):])
+        try: j = json.JSONDecoder().raw_decode(rest[rest.index("{"):])[0]   # na de JSON kan nog tekst staan (bv. bij een fout)
         except Exception: continue
         wie = j.get("resource_owner_name") or j.get("resource_owner_selected")
         if not wie: continue
-        if "running backup" in rest:
-            st["gestart"][wie] = ts; continue
+        if "completed backup" not in rest:
+            # alleen de startregel zelf; foutregels beginnen ook met "running backup: ..."
+            if "\trunning backup\t" in rest: st["gestart"][wie] = ts
+            continue
         r = j.get("results") or {}
         if j.get("failure") is None and r.get("backupID"):   # FailAfterRecovery: elke fout maakt failure != null
             st["klaar"][wie] = {"protectedResourceName": wie, "status": "Completed", "uitRun": True,
