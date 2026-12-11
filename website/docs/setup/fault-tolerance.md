@@ -24,7 +24,7 @@ A backup can run for many hours, and somewhere between Corso and
 Microsoft a router may fail over, an internet line may reconnect or a NAT
 gateway may restart. Every request in flight then fails at once with
 errors such as `no route to host`, `network is unreachable`, `connection
-reset by peer` or a failed DNS lookup. Corso no longer gives up on those
+reset by peer`, `http2: client connection lost` or a failed DNS lookup. Corso no longer gives up on those
 items after a few quick retries:
 
 - **It waits the outage out.** A request that fails because the network

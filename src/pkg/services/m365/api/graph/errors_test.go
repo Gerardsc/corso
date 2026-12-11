@@ -2,6 +2,7 @@ package graph
 
 import (
 	"context"
+	"errors"
 	"net"
 	"net/http"
 	"net/url"
@@ -88,6 +89,13 @@ func (suite *GraphErrorsUnitSuite) TestIsErrTransientNetwork() {
 		{name: "connection aborted", err: wrapped(syscall.ECONNABORTED), expect: assert.True},
 		{name: "timed out", err: wrapped(syscall.ETIMEDOUT), expect: assert.True},
 		{name: "broken pipe", err: wrapped(syscall.EPIPE), expect: assert.True},
+		{
+			name:   "dead http2 session found by a ping",
+			err:    clues.Wrap(errors.New("http2: client connection lost"), "fetching item"),
+			expect: assert.True,
+		},
+		{name: "dns failure", err: &net.DNSError{Err: "server misbehaving", Name: "graph.microsoft.com"}, expect: assert.True},
+		{name: "tls handshake timeout", err: errors.New("net/http: TLS handshake timeout"), expect: assert.True},
 		{
 			name:   "clues-wrapped no route to host",
 			err:    clues.Wrap(wrapped(syscall.EHOSTUNREACH), "fetching item"),

@@ -405,3 +405,31 @@ func (suite *NetworkOutageUnitSuite) TestKiotaClientUsesResilientTransport() {
 	assert.NotNil(t, tr.HTTP2, "the client's transport has pings on")
 	assert.Same(t, tr, cc.transport(), "one transport per client, so reconnect drops its connections")
 }
+
+// A dead HTTP/2 session fails every request on it with a plain-text error;
+// those requests must wait and be sent again, not be lost.
+func (suite *NetworkOutageUnitSuite) TestMiddleware_deadHTTP2SessionIsRetried() {
+	t := suite.T()
+	ctx, flush := tester.NewContext(t)
+	defer flush()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://graph.microsoft.com/v1.0/x", nil)
+	require.NoError(t, err)
+
+	sent := 0
+	pipe := funcPipeline{next: func(*http.Request) (*http.Response, error) {
+		sent++
+		if sent == 1 {
+			return nil, &url.Error{Op: "Get", URL: "https://graph.microsoft.com/v1.0/x", Err: &textErr{"http2: client connection lost"}}
+		}
+
+		return &http.Response{StatusCode: http.StatusOK}, nil
+	}}
+
+	mw := &networkOutageMiddleware{policy: fastPolicy(time.Minute), reconnect: func() {}}
+	resp, err := mw.Intercept(pipe, 0, req)
+
+	require.NoError(t, err)
+	assert.Equal(t, http.StatusOK, resp.StatusCode)
+	assert.Equal(t, 2, sent)
+}

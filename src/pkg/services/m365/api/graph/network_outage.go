@@ -130,15 +130,23 @@ func (p outagePolicy) do(ctx context.Context, try func() error) error {
 	}
 }
 
-// networkDownMsgs match errors whose type was lost on the way up, for example
-// when the token endpoint could not be reached and the identity library
-// reported it as text.
+// networkDownMsgs match network errors that carry no error type, or whose
+// type was lost on the way up, for example when the token endpoint could not
+// be reached and the identity library reported it as text.
 var networkDownMsgs = filters.In([]string{
 	"no route to host",
 	"network is unreachable",
 	"connection reset by peer",
 	"no such host",
 	"i/o timeout",
+	// an HTTP/2 ping found the session dead: every request on it fails
+	// with this, and must be sent again over a new connection.
+	"http2: client connection lost",
+	"client connection force closed",
+	"use of closed network connection",
+	"TLS handshake timeout",
+	"server sent GOAWAY",
+	"unexpected EOF",
 })
 
 // adapterOutagePolicy is used around a whole graph call, where errors may

@@ -313,6 +313,10 @@ var transientNetworkErrnos = []syscall.Errno{
 // that is worth retrying, such as "connection reset by peer" or
 // "no route to host".
 func IsErrTransientNetwork(err error) bool {
+	if err == nil {
+		return false
+	}
+
 	// corso already waited for the network and gave up: retrying again
 	// would only start another wait.
 	if IsErrNetworkOutageExceeded(err) {
@@ -339,7 +343,9 @@ func IsErrTransientNetwork(err error) bool {
 		return true
 	}
 
-	return false
+	// Errors that only exist as text, such as a dead HTTP/2 session found
+	// by a ping ("http2: client connection lost").
+	return networkDownMsgs.Compare(err.Error())
 }
 
 func IsErrUnauthorizedOrBadToken(err error) bool {

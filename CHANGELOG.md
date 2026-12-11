@@ -130,6 +130,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Token fetches are covered too, and file downloads resume after these errors.
   Only idempotent requests are resent. Seen in production: one outage cost a
   mailbox 554 items. Tests in `graph/network_outage_test.go`.
+- A request on an HTTP/2 session that a ping found dead (`http2: client connection
+  lost`), and similar text-only errors (`use of closed network connection`, TLS
+  handshake timeout, GOAWAY, unexpected EOF), now counts as a network outage and is
+  sent again over a new connection. Seen in production: 3 items lost this way.
 
 - `printBackupStats` dereferenced a nil backup when reading it back right after a
   successful backup failed; it now logs the error and returns.
